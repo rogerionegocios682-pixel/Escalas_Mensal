@@ -245,9 +245,21 @@
         .hm-crit { background-color: #FEE2E2; color: #7F1D1D; border: 1px solid #FECACA; }
 
         /* Impressão Oficial A4 Paisagem */
+        /* Folga (F) verde no PDF, igual ao sistema */
+        .print-folga {
+            background-color: #16A34A !important;
+            color: #FFFFFF !important;
+            font-weight: 900 !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
         @media print {
             body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
+            #print-area, #print-area * {
+                visibility: visible;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
             #print-area {
                 position: fixed;
                 left: 0;
@@ -3238,9 +3250,9 @@
                         const isOff = (d === 'F' || d === 'D');
                         const displayChar = isOff ? 'F' : d;
                         const cellStyle = isOff
-                            ? 'background-color:#16A34A;color:#FFFFFF;font-weight:900;'
+                            ? 'background-color:#16A34A;color:#FFFFFF;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact;'
                             : '';
-                        return `<td class="border border-slate-400 py-1 px-0.5 text-center font-mono-num font-bold" style="${cellStyle}">${displayChar}</td>`;
+                        return `<td class="border border-slate-400 py-1 px-0.5 text-center font-mono-num font-bold${isOff ? ' print-folga' : ''}" style="${cellStyle}">${displayChar}</td>`;
                     }).join('');
                     tr.innerHTML = `
                         <td class="border border-slate-400 py-1 px-1.5 font-semibold">
