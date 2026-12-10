@@ -241,6 +241,7 @@
         /* Folga (F) verde no PDF, igual ao sistema */
         .print-folga {
             background-color: #16A34A !important;
+            box-shadow: inset 0 0 0 999px #16A34A !important;
             color: #FFFFFF !important;
             font-weight: 900 !important;
             -webkit-print-color-adjust: exact !important;
@@ -1316,7 +1317,7 @@
                         <div class="sm:text-right font-mono-num text-[10px]">
                             <p class="font-bold text-slate-900" id="doc-period">Competência: Dezembro / 2026 (31 dias)</p>
                             <p class="text-slate-600" id="doc-regime">Jornada 5x2: 42h00/sem (8h24/dia) • Divisor Salarial: 210</p>
-                            <p class="text-slate-500">Emissão: Herculano Gestor v1.6 (HGDS 1.0)</p>
+                            <p class="text-slate-500">Emissão: Herculano Gestor v1.6.1 (HGDS 1.0)</p>
                         </div>
                     </div>
 
@@ -3002,9 +3003,9 @@
                     const dayCells = emp.days.map(d => {
                         const isOff = (d === 'F' || d === 'D');
                         const cellStyle = isOff
-                            ? 'background-color:#16A34A;color:#FFFFFF;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact;'
+                            ? 'background-color:#16A34A;box-shadow:inset 0 0 0 999px #16A34A;color:#FFFFFF;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact;'
                             : '';
-                        return `<td class="border border-slate-400 py-1 px-0.5 text-center font-mono-num font-bold${isOff ? ' print-folga' : ''}" style="${cellStyle}">${isOff ? 'F' : d}</td>`;
+                        return `<td${isOff ? ' bgcolor="#16A34A"' : ''} class="border border-slate-400 py-1 px-0.5 text-center font-mono-num font-bold${isOff ? ' print-folga' : ''}" style="${cellStyle}">${isOff ? 'F' : d}</td>`;
                     }).join('');
                     tr.innerHTML = `
                         <td class="border border-slate-400 py-1 px-1.5 font-semibold whitespace-nowrap">${emp.name} <span class="font-normal text-slate-600">(${emp.role})</span></td>
