@@ -1,0 +1,6 @@
+{
+  "name": "Herculano Gestor — Escalas v1.6",
+  "description": "Gestão de escalas mensais 5x2, 6x1 e 12x36 por setor com conformidade CCT PE001358/2026 e EC 141/26.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
