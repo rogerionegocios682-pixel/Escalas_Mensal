@@ -1,8 +1,14 @@
-<!-- ... existing code ... -->
+<!doctype html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Herculano Gestor — Escalas v1.6 • CCT PE001358/2026 (HGDS 1.0)</title>
+    <meta name="description" content="Gestão de escalas mensais 5x2, 6x1 e 12x36 por setor com conformidade CCT PE001358/2026 e EC 141/26." />
+    <meta property="og:title" content="Herculano Gestor — Escalas v1.6" />
+    <meta property="og:description" content="Gestão de escalas mensais 5x2, 6x1 e 12x36 por setor com conformidade CCT PE001358/2026 e EC 141/26." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,10 +219,11 @@
         .badge-N { background-color: #F5F3FF; color: #6D28D9; border-color: #DDD6FE; }
         .badge-S { background-color: #ECFEFF; color: #0E7490; border-color: #A5F3FC; }
         .badge-P { background-color: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
-        .badge-D { background-color: #FEF2F2; color: #DC2626; border-color: #FECACA; }
-        .badge-F { background-color: #F0FDF4; color: #15803D; border-color: #BBF7D0; }
+        .badge-D { background-color: #16A34A; color: #FFFFFF; border-color: #14532D; font-weight: 800; text-transform: uppercase; box-shadow: 0 1px 2px rgba(20, 83, 45, 0.25); }
+        .badge-F { background-color: #16A34A; color: #FFFFFF; border-color: #14532D; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; box-shadow: 0 1px 2px rgba(20, 83, 45, 0.28); }
+        .badge-F:hover { background-color: #15803D; filter: none; border-color: #052E16; }
 
-        /* Destaque de Folga (F) e Descanso (D) por Cor do Setor */
+        /* Destaque de Folga (F) por Setor (mantido apenas para compatibilidade auxiliar) */
         .off-sec-salao   { background-color: #DBEAFE !important; color: #1E40AF !important; border-color: #93C5FD !important; font-weight: 700 !important; }
         .off-sec-cozinha { background-color: #FFEDD5 !important; color: #9A3412 !important; border-color: #FDBA74 !important; font-weight: 700 !important; }
         .off-sec-bar     { background-color: #F3E8FF !important; color: #6B21A8 !important; border-color: #D8B4FE !important; font-weight: 700 !important; }
@@ -314,6 +321,10 @@
                             <div class="flex items-center justify-between">
                                 <span class="text-slate-400">Escala 5x2 (CCT Cl. 3ª)</span>
                                 <span class="text-white font-semibold">8h24/dia • 1 Dom / 4 sem.</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">Fem. 5x2 (Porto de Galinhas)</span>
+                                <span class="text-[#D6A84B] font-semibold">1 Dom folga × 1 Dom trab.</span>
                             </div>
                             <div class="flex items-center justify-between">
                                 <span class="text-slate-400">Escala 6x1 (Comércio/Salão)</span>
@@ -674,7 +685,7 @@
                                         <button type="button" onclick="promptEditCompanyName()" class="text-[#23354B] hover:underline font-medium ml-1 cursor-pointer" title="Alterar nome da empresa na escala">[Editar]</button>
                                     </span>
                                 </div>
-                                <p class="text-[13px] text-[#64748B] mt-0.5">Grade mensal agrupada por setor. Clique em qualquer dia (<span class="font-mono-num">01 a 31</span>) para alternar o turno (<span class="font-mono-num">M, T, N, S, P</span>) ou folga (<span class="font-mono-num">D, F</span>).</p>
+                                <p class="text-[13px] text-[#64748B] mt-0.5">Grade mensal agrupada por setor. Clique em qualquer dia (<span class="font-mono-num">01 a 31</span>) para alternar o turno (<span class="font-mono-num">M, T, N, S, P</span>) ou folga (<span class="font-mono-num font-bold text-[#15803D]">F</span> em destaque).</p>
                             </div>
 
                             <!-- Ações Principais -->
@@ -942,29 +953,22 @@
                                     <div>
                                     <label class="hg-label block mb-1">Distribuição das Folgas na Escala 5x2 (Cláusula 3ª, Itens 1 e 8 — CCT PE001358/2026)</label>
                                     <select id="cfg-off-pattern" class="hg-select w-full h-[34px] px-2.5">
-                                        <option value="intercalated">Intercalada Preferencial CCT (2 folgas/sem., garantindo 1 Domingo a cada 4 semanas)</option>
-                                        <option value="consecutive">Consecutivas (ex: Sábado + Domingo ou Segunda + Terça, 1 Dom / 4 sem.)</option>
+                                        <option value="intercalated">Intercaladas (Padrão CCT — máx. 2 folgas/semana, sem folgas seguidas)</option>
+                                        <option value="consecutive">Consecutivas (máx. 2 folgas/semana, garantindo 1 Domingo a cada 4 sem.)</option>
                                     </select>
                                 </div>
 
                                 <div class="rounded-[4px] bg-[#F8FAFC] border border-[#E2E8F0] p-2.5 text-[12px] text-[#64748B] space-y-1">
-                                    <div class="font-semibold text-[#172033]">Parâmetros do Termo Aditivo CCT 2026/2028 (Registro MTE PE001358/2026):</div>
+                                    <div class="font-semibold text-[#172033]">Parâmetros do Termo Aditivo CCT 2026/2028 (Registro MTE PE001358/2026 — Porto de Galinhas):</div>
                                     <div>• <strong class="text-[#172033]">Etapa 1 (16/12/2026 a 15/12/2027):</strong> Até <span class="font-mono-num">8h24/dia</span> (ou <span class="font-mono-num">9h00/dia</span> não uniforme) totalizando <span class="font-mono-num">42h/sem</span> em 5 dias • Divisor <span class="font-mono-num">210</span>.</div>
                                     <div>• <strong class="text-[#172033]">Etapa 2 (a partir de 16/12/2027):</strong> Limite de <span class="font-mono-num">8h00/dia</span> e <span class="font-mono-num">40h/sem</span> em 5 dias • Divisor <span class="font-mono-num">200</span>.</div>
                                     <div>• <strong class="text-[#172033]">Repouso Semanal (Item 8):</strong> 2 folgas semanais na escala 5x2, coincidente com o domingo pelo menos 1 vez a cada 4 semanas.</div>
+                                    <div>• <strong class="text-[#172033]">Sexo Feminino na Escala 5x2 (CCT Hoteleiros/Bares Porto de Galinhas):</strong> Revezamento quinzenal obrigatório aos domingos — <span class="font-semibold text-[#172033]">1 domingo folga e o outro domingo trabalha</span>.</div>
                                 </div>
                                     <div>
                                         <label class="hg-label block mb-1">CNPJ / Inscrição</label>
                                         <input id="cfg-cnpj" type="text" value="08.990.010/0004-76" class="hg-input w-full h-[34px] px-2.5 font-mono-num">
                                     </div>
-                                </div>
-
-                                <div>
-                                    <label class="hg-label block mb-1">Distribuição das Folgas na Escala 5x2</label>
-                                    <select id="cfg-off-pattern" class="hg-select w-full h-[34px] px-2.5">
-                                        <option value="consecutive">Consecutivas (ex: Sábado + Domingo ou Segunda + Terça)</option>
-                                        <option value="intercalated">Intercaladas (ex: Domingo + 1 folga compensatória na semana)</option>
-                                    </select>
                                 </div>
 
                                 <div class="space-y-2 pt-1">
@@ -975,6 +979,10 @@
                                     <label class="flex items-center gap-2 text-[13px] text-[#172033] cursor-pointer">
                                         <input id="cfg-rule-sunday" type="checkbox" checked class="rounded border-slate-300 text-[#101B2B]">
                                         <span>Garantir revezamento mínimo de domingo conforme convenção coletiva</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 text-[13px] text-[#172033] cursor-pointer">
+                                        <input id="cfg-rule-female-sunday" type="checkbox" checked class="rounded border-slate-300 text-[#101B2B]">
+                                        <span>Obrigatório Sexo Feminino 5x2 (CCT Porto de Galinhas): 1 domingo folga × 1 domingo trabalha</span>
                                     </label>
                                 </div>
                             </div>
@@ -1068,12 +1076,21 @@
                         <select id="emp-default-shift" class="hg-select w-full h-[34px] px-2"></select>
                     </div>
                 </div>
-                <div>
-                    <label class="hg-label block mb-1">Salário Mensal (R$) *</label>
-                    <input id="emp-salary" type="number" step="0.01" min="1621" required value="2200.00" class="hg-input w-full h-[34px] px-2.5 font-mono-num">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="hg-label block mb-1">Sexo *</label>
+                        <select id="emp-gender" class="hg-select w-full h-[34px] px-2">
+                            <option value="F">Feminino (5x2: Dom 1×1)</option>
+                            <option value="M">Masculino</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="hg-label block mb-1">Salário Mensal (R$) *</label>
+                        <input id="emp-salary" type="number" step="0.01" min="1621" required value="2200.00" class="hg-input w-full h-[34px] px-2.5 font-mono-num">
+                    </div>
                 </div>
                 <div class="rounded-[4px] bg-[#F4F6F9] border border-[#E2E8F0] px-2.5 py-2 text-[12px] text-[#64748B]">
-                    Distribuição automática conforme a escala selecionada (<span class="font-mono-num">5x2</span>: 5 trab./2 folgas; <span class="font-mono-num">6x1</span>: 6 trab./1 DSR; <span class="font-mono-num">12x36</span>: plantão alternado).
+                    Distribuição automática conforme a escala (<span class="font-mono-num">5x2</span>: máx. 2 folgas intercaladas/sem.; <span class="font-mono-num">6x1</span>: 6 trab./1 DSR; <span class="font-mono-num">12x36</span>: plantão alternado). Para o <strong class="text-[#172033]">sexo feminino na escala 5x2</strong> (CCT Porto de Galinhas), aplica-se obrigatoriamente <span class="font-semibold text-[#172033]">1 domingo folga × 1 domingo trabalha</span>.
                 </div>
                 <div class="pt-2 flex justify-end gap-2 border-t border-[#E2E8F0]">
                     <button type="button" onclick="closeEmployeeModal()" class="hg-btn-secondary h-[34px] px-3 cursor-pointer">Cancelar</button>
@@ -1317,7 +1334,7 @@
                         <div class="sm:text-right font-mono-num text-[10px]">
                             <p class="font-bold text-slate-900" id="doc-period">Competência: Dezembro / 2026 (31 dias)</p>
                             <p class="text-slate-600" id="doc-regime">Jornada 5x2: 42h00/sem (8h24/dia) • Divisor Salarial: 210</p>
-                            <p class="text-slate-500">Emissão: Herculano Gestor v1.6.1 (HGDS 1.0)</p>
+                            <p class="text-slate-500">Emissão: Herculano Gestor v1.6.2 (HGDS 1.0)</p>
                         </div>
                     </div>
 
@@ -1329,7 +1346,7 @@
                     </div>
 
                     <div class="mt-3 pt-2 border-t border-slate-300 flex flex-col sm:flex-row justify-between text-[9.5px] text-slate-600 gap-2">
-                        <span>Turnos: M (Manhã) | T (Tarde) | N (Noite) | S (Intermediário) | P (Plantão 12h) | D (DSR) | F (Folga / 36h)</span>
+                        <span>Turnos: M (Manhã) | T (Tarde) | N (Noite) | S (Intermediário) | P (Plantão 12h) | <strong style="color:#15803D;">F (FOLGA EM DESTAQUE)</strong></span>
                         <span>Documento mensal gerado eletronicamente por setor conforme legislação trabalhista vigente.</span>
                     </div>
                 </div>
@@ -1404,19 +1421,19 @@
         };
 
         const DEFAULT_EMPLOYEES = [
-            { id: 'emp-1', name: 'PAULA', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
+            { id: 'emp-1', name: 'PAULA', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
             { id: 'emp-2', name: 'WIL', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') },
             { id: 'emp-3', name: 'ERON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMDMMFMDMMFMMMMMFMMDMMMDMMFMMMM'.split('') },
             { id: 'emp-4', name: 'VITORIO', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'DMMFMMMMDMMFMMMMDMMFMMFMMDMMMMM'.split('') },
             { id: 'emp-5', name: 'JEFERSON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMMDMMFMDMMFMMMMDMMFMMMMM'.split('') },
             { id: 'emp-6', name: 'AUGUSTO', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Cozinheiro', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
-            { id: 'emp-7', name: 'POLIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') },
-            { id: 'emp-8', name: 'MICHELE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMDMMFMDMMFMMMMMFMMDMMMDMMFMMMM'.split('') },
-            { id: 'emp-9', name: 'RAPHAELA VITORIA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'DMMFMMMMDMMFMMMMDMMFMMFMMDMMMMM'.split('') },
-            { id: 'emp-10', name: 'JANAINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMMDMMFMDMMFMMMMDMMFMMMMM'.split('') },
-            { id: 'emp-11', name: 'LUCIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMDFMMMMMDFMMMMMMDFMMMMMDFMMMM'.split('') },
-            { id: 'emp-12', name: 'LENE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
-            { id: 'emp-13', name: 'MICHELE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') },
+            { id: 'emp-7', name: 'POLIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
+            { id: 'emp-8', name: 'MICHELE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMFMMFMMFMMMFMMMFMMFMMFMMMM'.split('') },
+            { id: 'emp-9', name: 'RAPHAELA VITORIA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
+            { id: 'emp-10', name: 'JANAINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMFMMFMMMMFMMMFMMMFMMFMMFMMMF'.split('') },
+            { id: 'emp-11', name: 'LUCIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
+            { id: 'emp-12', name: 'LENE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
+            { id: 'emp-13', name: 'MICHELE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMFMMFMMFMMMFMMMFMMFMMFMMMM'.split('') },
             { id: 'emp-14', name: 'GABRIELA MARIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'MFMFMFMFMFMFMFMFMFMFMFMFMFMFMFM'.split('') },
             { id: 'emp-15', name: 'JOES MARIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'FMFMFMFMFMFMFMFMFMFMFMFMFMFMFMF'.split('') },
             { id: 'emp-16', name: 'WEMERSON', gender: 'M', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'MFMFMFMFMFMFMFMFMFMFMFMFMFMFMFM'.split('') },
@@ -1472,13 +1489,17 @@
                 offPattern: 'intercalated',
                 ruleMax6: true,
                 ruleSunday: true,
+                ruleFemaleSunday: true,
                 roles: JSON.parse(JSON.stringify(DEFAULT_ROLES)),
                 shifts: JSON.parse(JSON.stringify(DEFAULT_SHIFTS)),
                 regimes: JSON.parse(JSON.stringify(DEFAULT_REGIMES)),
                 companies: JSON.parse(JSON.stringify(DEFAULT_COMPANIES)),
                 users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
                 employees: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES)),
-                demand: JSON.parse(JSON.stringify(DEFAULT_DEMAND))
+                demand: JSON.parse(JSON.stringify(DEFAULT_DEMAND)),
+                migratedFolgaUppercaseF: true,
+                migratedIntercalatedMax2Week: true,
+                migratedFemaleSundayAlternation: true
             };
             let merged = fallback;
             try {
@@ -1494,17 +1515,48 @@
             } catch (e) {
                 merged = fallback;
             }
+            if (merged.ruleFemaleSunday === undefined) merged.ruleFemaleSunday = true;
             if (!Array.isArray(merged.users)) merged.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
             if (!Array.isArray(merged.roles) || merged.roles.length === 0) merged.roles = JSON.parse(JSON.stringify(DEFAULT_ROLES));
             if (!Array.isArray(merged.shifts) || merged.shifts.length === 0) merged.shifts = JSON.parse(JSON.stringify(DEFAULT_SHIFTS));
             if (!Array.isArray(merged.regimes) || merged.regimes.length === 0) merged.regimes = JSON.parse(JSON.stringify(DEFAULT_REGIMES));
 
             const totalDays = getMonthDaysCount(merged.monthKey || '2026-12');
+            const femaleSeedsBySector = {};
+            const needFolgaMigration = !merged.migratedFolgaUppercaseF;
+            const needIntercalatedMigration = !merged.migratedIntercalatedMax2Week;
+            // Mulheres 5x2: alternar os domingos de folga dentro do setor
+            // (metade folga em um domingo, metade no outro), corrigindo escalas salvas
+            // em que todas folgavam no mesmo domingo.
+            const needFemaleSundayMigration = !merged.migratedFemaleSundayAlternation;
+            if (needIntercalatedMigration) {
+                merged.offPattern = 'intercalated';
+            }
             merged.employees.forEach((emp, idx) => {
-                if (!Array.isArray(emp.days) || emp.days.length !== totalDays) {
-                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', emp.baseShift || 'M', idx, merged.monthKey || '2026-12', merged.offPattern, merged.regimes);
+                const hadGender = Boolean(emp.gender);
+                if (!hadGender) {
+                    const def = DEFAULT_EMPLOYEES.find(d => d.id === emp.id);
+                    emp.gender = def ? def.gender : (emp.role === 'Garçonete' || emp.role === 'Camareira' ? 'F' : 'M');
+                }
+                const pattern = getRegimePattern(emp.regime || '5x2', merged.regimes);
+                const empSector = emp.sector || 'Geral';
+                if (femaleSeedsBySector[empSector] === undefined) femaleSeedsBySector[empSector] = 0;
+                const seed = (emp.gender === 'F' && pattern === '5x2') ? femaleSeedsBySector[empSector]++ : idx;
+                if (
+                    !Array.isArray(emp.days) ||
+                    emp.days.length !== totalDays ||
+                    (!hadGender && emp.gender === 'F' && pattern === '5x2') ||
+                    (needFemaleSundayMigration && emp.gender === 'F' && pattern === '5x2') ||
+                    (needIntercalatedMigration && pattern !== '12x36')
+                ) {
+                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', emp.baseShift || 'M', seed, merged.monthKey || '2026-12', merged.offPattern, merged.regimes, emp.gender, merged.ruleFemaleSunday);
+                } else if (needFolgaMigration) {
+                    emp.days = emp.days.map(d => d === 'D' ? 'F' : d);
                 }
             });
+            merged.migratedFolgaUppercaseF = true;
+            merged.migratedIntercalatedMax2Week = true;
+            merged.migratedFemaleSundayAlternation = true;
             return merged;
         }
 
@@ -1520,16 +1572,14 @@
 
         function getShiftBadgeClass(code, sector = '') {
             if (code === 'D' || code === 'F') {
-                const secStyle = SECTOR_OFF_STYLES[sector];
-                if (secStyle) return secStyle.cls;
-                return code === 'D' ? 'badge-D' : 'badge-F';
+                return 'badge-F';
             }
             const found = (state.shifts || DEFAULT_SHIFTS).find(s => s.code === code);
             return found?.badgeClass || 'badge-M';
         }
 
         function getShiftCycleCodes() {
-            return (state.shifts || DEFAULT_SHIFTS).map(s => s.code).concat(['D', 'F']);
+            return (state.shifts || DEFAULT_SHIFTS).map(s => s.code).concat(['F']);
         }
 
         function saveState() {
@@ -1589,7 +1639,28 @@
             return found ? found.pattern : (regimeCode || '5x2');
         }
 
-        function buildDefaultMonthDays(regimeCode, baseShift, seedIdx = 0, monthKey = '2026-12', offPattern = 'intercalated', regimesList = null) {
+        function getCalendarWeekBounds(monthKey) {
+            const totalDays = getMonthDaysCount(monthKey);
+            const weeks = [];
+            let start = 0;
+            for (let d = 0; d < totalDays; d++) {
+                if (d > 0 && getDayOfWeekForMonthDay(monthKey, d) === 0) {
+                    weeks.push([start, d - 1]);
+                    start = d;
+                }
+            }
+            weeks.push([start, totalDays - 1]);
+            return weeks;
+        }
+
+        function getWeekIndexInBounds(weeks, dayIdx) {
+            for (let i = 0; i < weeks.length; i++) {
+                if (dayIdx >= weeks[i][0] && dayIdx <= weeks[i][1]) return i;
+            }
+            return 0;
+        }
+
+        function buildDefaultMonthDays(regimeCode, baseShift, seedIdx = 0, monthKey = '2026-12', offPattern = 'intercalated', regimesList = null, gender = 'M', ruleFemaleSundayOverride = null) {
             const totalDays = getMonthDaysCount(monthKey);
             const pattern = getRegimePattern(regimeCode, regimesList);
             const shift = baseShift || 'M';
@@ -1608,76 +1679,168 @@
                 return out;
             }
 
+            const weeks = getCalendarWeekBounds(monthKey);
+
             if (pattern === '6x1') {
-                for (let d = 0; d < totalDays; d++) {
-                    const dow = getDayOfWeekForMonthDay(monthKey, d);
-                    const weekNum = Math.floor(d / 7);
-                    const sundayOrd = sundayIndices.indexOf(d);
-                    if (sundayOrd !== -1 && (sundayOrd % 4) === (seedIdx % 4)) {
-                        out[d] = 'D';
-                    } else {
-                        const dsrDow = ((seedIdx + weekNum) % 6) + 1;
-                        if (dow === dsrDow) out[d] = 'D';
+                const firstFour = sundayIndices.filter(s => s < 28);
+                const sunPool = firstFour.length > 0 ? firstFour : sundayIndices;
+                const targetSun = sunPool.length > 0 ? sunPool[Math.abs(seedIdx) % sunPool.length] : undefined;
+
+                let best6x1 = null;
+                let nodes6 = 0;
+                const weekCounts6 = new Array(weeks.length).fill(0);
+                const chosen6 = [];
+
+                function dfs6x1(hitSun) {
+                    if (best6x1 || nodes6 > 500) return;
+                    nodes6++;
+                    const last = chosen6.length ? chosen6[chosen6.length - 1] : -1;
+                    if (totalDays - 1 - last <= 6 && hitSun && chosen6.length >= 4) {
+                        best6x1 = chosen6.slice();
+                        return;
                     }
+                    const minD = last === -1 ? 0 : last + 5;
+                    let maxD = last === -1 ? 6 : Math.min(totalDays - 1, last + 7);
+                    if (!hitSun && targetSun !== undefined) maxD = Math.min(maxD, targetSun);
+
+                    const cands = [];
+                    for (let d = maxD; d >= minD; d--) {
+                        const wk = getWeekIndexInBounds(weeks, d);
+                        if (weekCounts6[wk] >= 1) continue;
+                        const isSun = d === targetSun;
+                        const g = last === -1 ? d : (d - last);
+                        const h = isSun ? -100 : Math.abs(g - 6.5) + ((d + seedIdx) % 3) * 0.1;
+                        cands.push({ d, wk, isSun, h });
+                    }
+                    cands.sort((a, b) => a.h - b.h);
+                    for (const c of cands) {
+                        chosen6.push(c.d);
+                        weekCounts6[c.wk]++;
+                        dfs6x1(hitSun || c.isSun);
+                        if (best6x1) return;
+                        weekCounts6[c.wk]--;
+                        chosen6.pop();
+                    }
+                }
+                dfs6x1(targetSun === undefined);
+                if (best6x1) {
+                    best6x1.forEach(d => { out[d] = 'F'; });
                 }
                 return out;
             }
 
-            // Escala 5x2 (CCT PE001358/2026): exatamente 8 folgas mensais (4 ciclos semanais × 2 folgas),
-            // intercaladas e garantindo 1 Domingo de folga a cada 4 semanas sem ultrapassar 6 dias seguidos.
-            const targetSundaySlot = seedIdx % Math.max(1, sundayIndices.length);
-            const assignedSundayDay = sundayIndices[targetSundaySlot] !== undefined ? sundayIndices[targetSundaySlot] : -1;
+            // Escala 5x2 (CCT PE001358/2026 & Porto de Galinhas):
+            // - Máximo de 2 folgas por semana (Dom..Sáb)
+            // - Folgas intercaladas (sem folgas consecutivas no padrão intercalated)
+            // - Para o sexo feminino: obrigação de alternar domingos (1 domingo folga, 1 domingo trabalha)
+            const femaleRuleActive = (gender === 'F') && (ruleFemaleSundayOverride !== null
+                ? ruleFemaleSundayOverride
+                : (typeof state === 'undefined' || !state || state.ruleFemaleSunday !== false));
 
-            // Define os 4 blocos semanais (0..6, 7..13, 14..20, 21..27) para distribuir exatas 8 folgas (2 por bloco)
-            for (let w = 0; w < 4; w++) {
-                const startDay = w * 7;
-                const endDay = Math.min(totalDays - 1, startDay + 6);
-
-                // Verifica se o domingo atribuído do colaborador cai nesta semana
-                let sunInWeek = -1;
-                for (let d = startDay; d <= endDay; d++) {
-                    if (d === assignedSundayDay) {
-                        sunInWeek = d;
-                        break;
-                    }
-                }
-
-                if (sunInWeek !== -1) {
-                    out[sunInWeek] = 'D';
-                    const secondOffset = (offPattern === 'consecutive')
-                        ? (sunInWeek > startDay ? sunInWeek - 1 : Math.min(endDay, sunInWeek + 1))
-                        : (sunInWeek >= startDay + 3 ? sunInWeek - 3 : Math.min(endDay, sunInWeek + 3));
-                    out[secondOffset] = 'F';
-                } else {
-                    const off1Offset = (seedIdx + w) % 3; // 0, 1 ou 2 dentro da semana
-                    const off2Offset = (offPattern === 'consecutive') ? (off1Offset + 1) : (off1Offset + 3);
-                    const d1 = Math.min(endDay, startDay + off1Offset);
-                    const d2 = Math.min(endDay, startDay + off2Offset);
-                    out[d1] = 'D';
-                    if (d2 !== d1) out[d2] = 'F';
+            const fixedOff = new Set();
+            const forbidden = new Set();
+            if (femaleRuleActive) {
+                const parity = Math.abs(seedIdx) % 2;
+                sundayIndices.forEach((s, idx) => {
+                    if (idx % 2 === parity) fixedOff.add(s);
+                    else forbidden.add(s);
+                });
+            } else {
+                const firstFourSundays = sundayIndices.filter(s => s < 28);
+                const sunPool = firstFourSundays.length > 0 ? firstFourSundays : sundayIndices;
+                if (sunPool.length > 0) {
+                    fixedOff.add(sunPool[Math.abs(seedIdx) % sunPool.length]);
                 }
             }
 
-            // Garante trava de no máximo 6 dias consecutivos na transição para os dias 29–31
-            let streak = 0;
-            for (let d = 0; d < totalDays; d++) {
-                if (out[d] !== 'D' && out[d] !== 'F') {
-                    streak++;
-                    if (streak > 6) {
-                        // Desloca uma folga da 4ª semana para quebrar a sequência sem exceder 8 folgas mensais
-                        const prevOffIdx = out.findIndex((code, idx) => idx >= 21 && idx < d && (code === 'D' || code === 'F'));
-                        if (prevOffIdx !== -1) {
-                            const movedCode = out[prevOffIdx];
-                            out[prevOffIdx] = shift;
-                            out[d] = movedCode;
-                            streak = 0;
-                        }
-                    }
-                } else {
-                    streak = 0;
+            const fixedArr = [...fixedOff].sort((a, b) => a - b);
+            const has5thSundayOff = femaleRuleActive && fixedArr.some(s => s >= 28);
+            const targetCount = has5thSundayOff ? 9 : 8;
+            const intercalated = (offPattern || 'intercalated') !== 'consecutive';
+            const minGap = intercalated ? 2 : 1;
+
+            let best = null;
+            let bestScore = -1e9;
+            let nodes = 0;
+            const weekCounts = new Array(weeks.length).fill(0);
+            const chosen = [];
+
+            function scoreSchedule(arr) {
+                let curSD = 0;
+                let maxSD = 0;
+                for (let d = 0; d < totalDays; d++) {
+                    if (d > 0 && getDayOfWeekForMonthDay(monthKey, d) === 1) curSD = 0;
+                    if (arr.includes(d)) curSD++;
+                    if (curSD > maxSD) maxSD = curSD;
                 }
+                let minG = 99;
+                let gapPenalty = 0;
+                let consecPairs = 0;
+                for (let i = 1; i < arr.length; i++) {
+                    const g = arr[i] - arr[i - 1];
+                    if (g < minG) minG = g;
+                    if (g === 1) consecPairs++;
+                    gapPenalty += intercalated ? Math.abs(g - 3.5) : (g === 1 ? -4 : Math.abs(g - 5));
+                }
+                let sc = (maxSD <= 2 ? 10000 : 0) + (intercalated && minG >= 3 ? 2000 : 0) + (!intercalated ? consecPairs * 300 : 0) - gapPenalty * 20;
+                for (let i = 0; i < arr.length; i++) {
+                    if ((arr[i] + seedIdx) % 3 === 0) sc += 0.15;
+                }
+                return sc;
             }
 
+            function dfs5x2(nextFixedIdx) {
+                if (nodes > 450 && best) return;
+                nodes++;
+                const remNeed = targetCount - chosen.length;
+                const last = chosen.length ? chosen[chosen.length - 1] : -1;
+                if (remNeed === 0) {
+                    if (totalDays - 1 - last > 6) return;
+                    if (nextFixedIdx < fixedArr.length) return;
+                    const sc = scoreSchedule(chosen);
+                    if (sc > bestScore) {
+                        bestScore = sc;
+                        best = chosen.slice();
+                    }
+                    return;
+                }
+                if ((last === -1 ? 6 : last) + remNeed * 7 < totalDays - 1) return;
+                if ((last === -1 ? (remNeed - 1) * minGap : last + remNeed * minGap) >= totalDays) return;
+
+                const minD = last === -1 ? 0 : last + minGap;
+                let maxD = last === -1 ? 6 : Math.min(totalDays - 1, last + 7);
+                if (nextFixedIdx < fixedArr.length) maxD = Math.min(maxD, fixedArr[nextFixedIdx]);
+
+                const cands = [];
+                for (let d = minD; d <= maxD; d++) {
+                    if (forbidden.has(d)) continue;
+                    const wk = getWeekIndexInBounds(weeks, d);
+                    if (weekCounts[wk] >= 2) continue;
+                    let remFixedInWk = 0;
+                    for (let f = nextFixedIdx; f < fixedArr.length; f++) {
+                        if (fixedArr[f] > d && getWeekIndexInBounds(weeks, fixedArr[f]) === wk) remFixedInWk++;
+                    }
+                    if (weekCounts[wk] + 1 + remFixedInWk > 2) continue;
+
+                    const g = last === -1 ? (d - ((seedIdx * 2) % 4)) : (d - last);
+                    const isFix = (nextFixedIdx < fixedArr.length && d === fixedArr[nextFixedIdx]);
+                    const h = isFix ? -100 : (intercalated ? Math.abs((last === -1 ? d : g) - 3.5) : (g === 1 ? -10 : Math.abs(g - 5)));
+                    cands.push({ d, wk, isFix, h });
+                }
+                cands.sort((a, b) => a.h - b.h || ((a.d + seedIdx) % 7) - ((b.d + seedIdx) % 7));
+                for (const c of cands) {
+                    chosen.push(c.d);
+                    weekCounts[c.wk]++;
+                    dfs5x2(c.isFix ? nextFixedIdx + 1 : nextFixedIdx);
+                    weekCounts[c.wk]--;
+                    chosen.pop();
+                }
+            }
+            dfs5x2(0);
+
+            if (best) {
+                best.forEach(d => { out[d] = 'F'; });
+            }
             return out;
         }
 
@@ -1686,6 +1849,11 @@
             const totalHours = calcEmployeeMonthlyHours(emp);
             const pattern = getRegimePattern(emp.regime || '5x2');
             const reasons = [];
+            const sundayIndices = [];
+            for (let d = 0; d < emp.days.length; d++) {
+                if (getDayOfWeekForMonthDay(state.monthKey, d) === 0) sundayIndices.push(d);
+            }
+            const enforceFemaleSunday = (emp.gender === 'F') && (state.ruleFemaleSunday !== false);
 
             if (pattern === '12x36') {
                 for (let i = 0; i < emp.days.length - 1; i++) {
@@ -1696,17 +1864,65 @@
                         break;
                     }
                 }
-            } else if (pattern === '6x1') {
-                if (offDays < 4) reasons.push(`Escala 6x1 exige ao menos 4 DSR no mês (${offDays} atual)`);
             } else {
-                // Escala 5x2: total obrigatório de 8 folgas mensais (4 semanas × 2 folgas)
-                if (offDays !== 8) reasons.push(`Escala 5x2 exige exatamente 8 folgas mensais (${offDays} atual)`);
+                // Regra semanal: máximo de 2 folgas por semana (Dom..Sáb) nas escalas 5x2 e 6x1
+                const weeks = getCalendarWeekBounds(state.monthKey);
+                for (let wIdx = 0; wIdx < weeks.length; wIdx++) {
+                    const [wStart, wEnd] = weeks[wIdx];
+                    let wkOffs = 0;
+                    for (let d = wStart; d <= wEnd && d < emp.days.length; d++) {
+                        if (emp.days[d] === 'D' || emp.days[d] === 'F') wkOffs++;
+                    }
+                    if (wkOffs > 2) {
+                        reasons.push(`Mais de 2 folgas na semana ${wIdx + 1} (${wkOffs} folgas — máximo 2 por semana)`);
+                        break;
+                    }
+                }
 
-                // Limite diário normal CCT: Etapa 1 até 8h24 (9h não uniforme), Etapa 2 até 8h00
-                const maxNormalDaily = state.legalStage === '2027' ? 8.0 : 9.0;
-                const overDaily = emp.days.some(code => getShiftEffectiveHours(code, '5x2') > maxNormalDaily);
-                if (overDaily) {
-                    reasons.push(`Turno excede o limite diário normal da CCT (${state.legalStage === '2027' ? '8h00' : '8h24 / 9h00'})`);
+                // Regra de folgas intercaladas: quando offPattern !== 'consecutive', não pode haver 2 folgas seguidas
+                if ((state.offPattern || 'intercalated') !== 'consecutive') {
+                    for (let i = 0; i < emp.days.length - 1; i++) {
+                        const offCurr = emp.days[i] === 'D' || emp.days[i] === 'F';
+                        const offNext = emp.days[i + 1] === 'D' || emp.days[i + 1] === 'F';
+                        if (offCurr && offNext) {
+                            reasons.push(`Folgas consecutivas nos dias ${String(i + 1).padStart(2, '0')} e ${String(i + 2).padStart(2, '0')} (escala exige folgas intercaladas)`);
+                            break;
+                        }
+                    }
+                }
+
+                if (pattern === '6x1') {
+                    if (offDays < 4) reasons.push(`Escala 6x1 exige ao menos 4 DSR no mês (${offDays} atual)`);
+                } else {
+                    // Escala 5x2: 8 folgas mensais (ou 9 quando o 5º domingo em mês de 31 dias exige folga feminina alternada)
+                    const has5thSundayOff = enforceFemaleSunday && sundayIndices.some(sIdx => sIdx >= 28 && (emp.days[sIdx] === 'D' || emp.days[sIdx] === 'F'));
+                    const validOffCount = has5thSundayOff ? (offDays === 8 || offDays === 9) : (offDays === 8);
+                    if (!validOffCount) {
+                        reasons.push(`Escala 5x2 exige ${has5thSundayOff ? '8 ou 9' : 'exatamente 8'} folgas mensais (${offDays} atual)`);
+                    }
+
+                    // Limite diário normal CCT: Etapa 1 até 8h24 (9h não uniforme), Etapa 2 até 8h00
+                    const maxNormalDaily = state.legalStage === '2027' ? 8.0 : 9.0;
+                    const overDaily = emp.days.some(code => getShiftEffectiveHours(code, '5x2') > maxNormalDaily);
+                    if (overDaily) {
+                        reasons.push(`Turno excede o limite diário normal da CCT (${state.legalStage === '2027' ? '8h00' : '8h24 / 9h00'})`);
+                    }
+
+                    // CCT Porto de Galinhas / Art. 386 CLT: Sexo Feminino na escala 5x2 alterna domingos (1 folga, 1 trabalha)
+                    if (enforceFemaleSunday) {
+                        for (let i = 0; i < sundayIndices.length - 1; i++) {
+                            const s1 = sundayIndices[i];
+                            const s2 = sundayIndices[i + 1];
+                            const off1 = emp.days[s1] === 'D' || emp.days[s1] === 'F';
+                            const off2 = emp.days[s2] === 'D' || emp.days[s2] === 'F';
+                            if (off1 === off2) {
+                                const d1 = String(s1 + 1).padStart(2, '0');
+                                const d2 = String(s2 + 1).padStart(2, '0');
+                                reasons.push(`CCT Porto de Galinhas (5x2 Feminino): domingos ${d1} e ${d2} devem alternar (1 folga, 1 trabalha)`);
+                                break;
+                            }
+                        }
+                    }
                 }
             }
 
@@ -1994,9 +2210,12 @@
         function changeMonth(monthVal) {
             state.monthKey = monthVal;
             const totalDays = getMonthDaysCount(monthVal);
+            let femSeed = 0;
             state.employees.forEach((emp, idx) => {
+                const pattern = getRegimePattern(emp.regime || '5x2');
+                const seed = (emp.gender === 'F' && pattern === '5x2') ? femSeed++ : idx;
                 if (!Array.isArray(emp.days) || emp.days.length !== totalDays) {
-                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', emp.baseShift || 'M', idx, monthVal, state.offPattern);
+                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', emp.baseShift || 'M', seed, monthVal, state.offPattern, state.regimes, emp.gender || 'M');
                 }
             });
             saveState();
@@ -2099,17 +2318,14 @@
             const shiftItems = (state.shifts || DEFAULT_SHIFTS).map(s =>
                 `<span class="inline-flex items-center gap-1"><span class="shift-pill ${s.badgeClass || 'badge-M'} !h-5 !min-w-[24px] !text-[11px]">${s.code}</span> ${s.label}</span>`
             ).join('');
-            const sectorDots = SECTORS.map(sec => {
-                const st = SECTOR_OFF_STYLES[sec];
-                const shortName = sec.split('&')[0].trim();
-                return `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-[2px] inline-block" style="background:${st?.dot || '#64748B'}"></span>${shortName}</span>`;
-            }).join('');
             box.innerHTML = `
                 <span class="font-semibold text-[#172033]">Turnos:</span>
                 ${shiftItems}
                 <span class="text-slate-300">|</span>
-                <span class="font-semibold text-[#172033]">F = Folga • D = Descanso (Cor por Setor):</span>
-                ${sectorDots}
+                <span class="inline-flex items-center gap-1.5 font-semibold text-[#15803D]">
+                    <span class="shift-pill badge-F !h-5 !min-w-[26px] !text-[11px] !font-extrabold">F</span>
+                    <span>FOLGA EM DESTAQUE (com Dia da Semana e Data)</span>
+                </span>
             `;
         }
 
@@ -2132,7 +2348,7 @@
 
             // Cabeçalho Dinâmico com Dias do Mês (01..31 + Dia da Semana)
             let headHtml = `
-                <th class="sticky left-0 z-10 bg-[#F8FAFC] py-2 px-3 min-w-[195px] border-r border-[#E2E8F0]">Colaborador / Função</th>
+                <th class="sticky left-0 z-10 bg-[#F8FAFC] py-2 px-3 min-w-[245px] border-r border-[#E2E8F0]">Colaborador</th>
                 <th class="py-2 px-2 text-center w-[68px]">Escala</th>
             `;
             visibleDays.forEach(dIdx => {
@@ -2140,7 +2356,7 @@
                 const dowLabel = DAYS_SHORT[dowIdx];
                 const isSunday = dowIdx === 0;
                 headHtml += `
-                    <th class="py-1.5 px-1 text-center min-w-[40px] ${isSunday ? 'bg-amber-50/70 text-[#B45309]' : ''}">
+                    <th class="py-1.5 px-1 text-center min-w-[44px] ${isSunday ? 'bg-amber-50/70 text-[#B45309]' : ''}">
                         <div class="font-mono-num text-[11.5px] font-bold leading-tight">${String(dIdx + 1).padStart(2, '0')}</div>
                         <div class="text-[9.5px] font-medium uppercase leading-tight">${dowLabel}</div>
                     </th>
@@ -2163,6 +2379,7 @@
             tbody.innerHTML = '';
             const totalCols = visibleDays.length + 4;
             const sectorsToRender = sectorFilter === 'ALL' ? SECTORS : [sectorFilter];
+            const [yearPart, monthPart] = (state.monthKey || '2026-12').split('-');
 
             sectorsToRender.forEach(secName => {
                 const sectorEmployees = filtered.filter(e => e.sector === secName);
@@ -2178,7 +2395,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-[2px] border border-white/40" style="background:${secColor}"></span>
                                 <span class="font-semibold text-[12px] tracking-wide uppercase">${secName}</span>
-                                <span class="font-mono-num text-[11px] text-slate-300">(${sectorEmployees.length} colaborador${sectorEmployees.length > 1 ? 'es' : ''} • Folgas F/D destacadas na cor do setor)</span>
+                                <span class="font-mono-num text-[11px] text-slate-300">(${sectorEmployees.length} colaborador${sectorEmployees.length > 1 ? 'es' : ''} • Folgas marcadas com F em destaque verde)</span>
                             </div>
                             <button type="button" onclick="generateMonthlyForSingleSector('${secName.replace(/'/g, "\\'")}')" class="text-[11px] font-semibold text-[#D6A84B] hover:underline cursor-pointer">
                                 ↻ Gerar Mês deste Setor
@@ -2194,10 +2411,15 @@
                     const tr = document.createElement('tr');
                     tr.className = 'hover:bg-slate-50/90 transition-colors';
 
+                    const genderLabel = emp.gender === 'F'
+                        ? (getRegimePattern(empRegime) === '5x2' ? 'Fem. • Dom 1×1' : 'Fem.')
+                        : 'Masc.';
+
+
                     let cellsHtml = `
-                        <td class="sticky left-0 z-10 bg-white py-1.5 px-3 border-r border-[#E2E8F0]">
+                        <td class="sticky left-0 z-10 bg-white py-1.5 px-3 border-r border-[#E2E8F0] align-top">
                             <div class="font-semibold text-[#172033] text-[12.5px] leading-tight">${emp.name}</div>
-                            <div class="text-[11px] text-[#64748B] leading-tight mt-0.5">${emp.role}</div>
+                            <div class="text-[11px] text-[#64748B] leading-tight mt-0.5">${emp.role} • ${genderLabel}</div>
                         </td>
                         <td class="py-1.5 px-2 text-center">
                             <span class="font-mono-num text-[10.5px] font-semibold px-1.5 py-0.5 rounded-[4px] bg-[#101B2B] text-[#D6A84B]">${empRegime}</span>
@@ -2205,18 +2427,28 @@
                     `;
 
                     visibleDays.forEach(dIdx => {
-                        const code = emp.days[dIdx] || 'M';
+                        const rawCode = emp.days[dIdx] || 'M';
                         const dowIdx = getDayOfWeekForMonthDay(state.monthKey, dIdx);
                         const isSunday = dowIdx === 0;
-                        const isOff = (code === 'F' || code === 'D');
+                        const isOff = (rawCode === 'F' || rawCode === 'D');
+                        const displayCode = isOff ? 'F' : rawCode;
                         const conflictClass = (!audit.valid && !isOff) ? 'cell-conflict' : '';
-                        const badgeCls = getShiftBadgeClass(code, emp.sector);
-                        const offTitle = code === 'F' ? 'F = Folga' : (code === 'D' ? 'D = Descanso' : `Turno ${code}`);
+                        const badgeCls = getShiftBadgeClass(displayCode, emp.sector);
+                        const dayStr = String(dIdx + 1).padStart(2, '0');
+                        const dowStr = DAYS_SHORT[dowIdx];
+                        const offTitle = isOff ? 'F = FOLGA' : `Turno ${displayCode}`;
+                        const tdBgClass = isOff
+                            ? 'bg-emerald-50 border-x border-emerald-200/80'
+                            : (isSunday ? 'bg-amber-50/40' : '');
+                        const offSubLabel = isOff
+                            ? `<div class="text-[8.5px] font-bold text-[#15803D] leading-none mt-0.5 font-mono-num whitespace-nowrap">${dayStr} ${dowStr}</div>`
+                            : '';
                         cellsHtml += `
-                            <td class="py-1 px-0.5 text-center ${isSunday ? 'bg-amber-50/40' : ''} ${conflictClass}">
-                                <button type="button" onclick="cycleEmployeeShift('${emp.id}', ${dIdx})" title="Dia ${String(dIdx + 1).padStart(2, '0')} (${DAYS_SHORT[dowIdx]}) • ${offTitle} (${emp.sector}) — Clique para alternar" class="shift-pill ${badgeCls} !h-[24px] !min-w-[28px] !px-1 !text-[11px]">
-                                    ${code}
+                            <td class="py-1 px-0.5 text-center ${tdBgClass} ${conflictClass}">
+                                <button type="button" onclick="cycleEmployeeShift('${emp.id}', ${dIdx})" title="FOLGA/ESCALA • ${dowStr}, ${dayStr}/${monthPart}/${yearPart} • ${offTitle} (${emp.sector}) — Clique para alternar" class="shift-pill ${badgeCls} !h-[24px] !min-w-[28px] !px-1 !text-[11.5px]">
+                                    ${displayCode}
                                 </button>
+                                ${offSubLabel}
                             </td>
                         `;
                     });
@@ -2259,10 +2491,13 @@
         function generateMonthlyForSingleSector(sectorName) {
             const shiftCodes = (state.shifts || DEFAULT_SHIFTS).map(s => s.code);
             let sectorCounter = 0;
+            let female5x2Counter = 0;
             state.employees.forEach(emp => {
                 if (emp.sector === sectorName) {
                     const baseShift = emp.baseShift || emp.days.find(d => shiftCodes.includes(d)) || 'M';
-                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', baseShift, sectorCounter, state.monthKey, state.offPattern);
+                    const pattern = getRegimePattern(emp.regime || '5x2');
+                    const seed = (emp.gender === 'F' && pattern === '5x2') ? female5x2Counter++ : sectorCounter;
+                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', baseShift, seed, state.monthKey, state.offPattern, state.regimes, emp.gender || 'M');
                     sectorCounter++;
                 }
             });
@@ -2279,11 +2514,15 @@
             }
             const shiftCodes = (state.shifts || DEFAULT_SHIFTS).map(s => s.code);
             const sectorCounters = {};
+            const female5x2Counters = {};
             state.employees.forEach(emp => {
                 const sec = emp.sector || 'Geral';
                 sectorCounters[sec] = (sectorCounters[sec] || 0);
+                female5x2Counters[sec] = (female5x2Counters[sec] || 0);
                 const baseShift = emp.baseShift || emp.days.find(d => shiftCodes.includes(d)) || 'M';
-                emp.days = buildDefaultMonthDays(emp.regime || '5x2', baseShift, sectorCounters[sec], state.monthKey, state.offPattern);
+                const pattern = getRegimePattern(emp.regime || '5x2');
+                const seed = (emp.gender === 'F' && pattern === '5x2') ? female5x2Counters[sec]++ : sectorCounters[sec];
+                emp.days = buildDefaultMonthDays(emp.regime || '5x2', baseShift, seed, state.monthKey, state.offPattern, state.regimes, emp.gender || 'M');
                 sectorCounters[sec]++;
             });
             saveState();
@@ -2295,12 +2534,16 @@
             let fixed = 0;
             const shiftCodes = (state.shifts || DEFAULT_SHIFTS).map(s => s.code);
             const sectorCounters = {};
+            const female5x2Counters = {};
             state.employees.forEach(emp => {
                 const sec = emp.sector || 'Geral';
                 sectorCounters[sec] = (sectorCounters[sec] || 0);
+                female5x2Counters[sec] = (female5x2Counters[sec] || 0);
+                const pattern = getRegimePattern(emp.regime || '5x2');
+                const seed = (emp.gender === 'F' && pattern === '5x2') ? female5x2Counters[sec]++ : sectorCounters[sec];
                 if (!auditEmployeeMonth(emp).valid) {
                     const baseShift = emp.baseShift || emp.days.find(d => shiftCodes.includes(d)) || 'M';
-                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', baseShift, sectorCounters[sec], state.monthKey, state.offPattern);
+                    emp.days = buildDefaultMonthDays(emp.regime || '5x2', baseShift, seed, state.monthKey, state.offPattern, state.regimes, emp.gender || 'M');
                     fixed++;
                 }
                 sectorCounters[sec]++;
@@ -2411,10 +2654,14 @@
                 const newHour = emp.salary / divisor;
                 const baseShift = emp.baseShift || emp.days.find(d => shiftCodes.includes(d)) || 'M';
                 const shiftObj = getShiftMeta(baseShift);
+                const genderTxt = emp.gender === 'F' ? 'Feminino' : 'Masculino';
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50/80';
                 tr.innerHTML = `
-                    <td class="py-2.5 px-3.5 font-semibold text-[#172033]">${emp.name}</td>
+                    <td class="py-2.5 px-3.5">
+                        <div class="font-semibold text-[#172033]">${emp.name}</div>
+                        <div class="text-[11px] text-[#64748B]">${genderTxt}${emp.gender === 'F' && getRegimePattern(emp.regime || '5x2') === '5x2' ? ' • Dom alternado (1×1)' : ''}</div>
+                    </td>
                     <td class="py-2.5 px-3 text-[#64748B]"><span class="font-medium text-[#172033]">${emp.role}</span> • ${emp.sector}</td>
                     <td class="py-2.5 px-3"><span class="font-mono-num text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-[#101B2B] text-[#D6A84B]">${emp.regime || '5x2'}</span></td>
                     <td class="py-2.5 px-3"><span class="shift-pill ${getShiftBadgeClass(baseShift, emp.sector)} mr-1">${baseShift}</span> <span class="text-[12px] text-[#64748B]">${shiftObj.label || ''}</span></td>
@@ -2509,6 +2756,7 @@
                 document.getElementById('emp-sector').value = emp.sector;
                 document.getElementById('emp-regime').value = emp.regime || '5x2';
                 document.getElementById('emp-default-shift').value = emp.baseShift || emp.days.find(d => shiftCodes.includes(d)) || 'M';
+                document.getElementById('emp-gender').value = emp.gender || 'M';
                 document.getElementById('emp-salary').value = emp.salary.toFixed(2);
             } else {
                 document.getElementById('emp-modal-title').textContent = 'Cadastrar Colaborador';
@@ -2521,6 +2769,7 @@
                 }
                 document.getElementById('emp-regime').value = '5x2';
                 document.getElementById('emp-default-shift').value = 'M';
+                document.getElementById('emp-gender').value = 'F';
                 document.getElementById('emp-salary').value = '2200.00';
             }
             modal?.classList.remove('hidden');
@@ -2538,6 +2787,7 @@
             const sector = document.getElementById('emp-sector').value;
             const regime = document.getElementById('emp-regime').value;
             const defShift = document.getElementById('emp-default-shift').value;
+            const gender = document.getElementById('emp-gender').value || 'M';
             const salary = Number(document.getElementById('emp-salary').value);
             const err = document.getElementById('emp-form-error');
 
@@ -2554,30 +2804,35 @@
                 return;
             }
 
-            const sectorCount = state.employees.filter(e => e.sector === sector).length;
+            const sectorCount = state.employees.filter(e => e.id !== id && e.sector === sector).length;
+            const female5x2Count = state.employees.filter(e => e.id !== id && e.sector === sector && e.gender === 'F' && getRegimePattern(e.regime || '5x2') === '5x2').length;
+            const seedForEmp = (gender === 'F' && getRegimePattern(regime) === '5x2') ? female5x2Count : sectorCount;
 
             if (id) {
                 const emp = state.employees.find(e => e.id === id);
                 if (emp) {
                     const regimeChanged = (emp.regime || '5x2') !== regime;
+                    const genderChanged = (emp.gender || 'M') !== gender;
                     emp.name = name;
                     emp.role = role;
                     emp.sector = sector;
                     emp.regime = regime;
                     emp.baseShift = defShift;
+                    emp.gender = gender;
                     emp.salary = salary;
-                    if (regimeChanged) {
-                        emp.days = buildDefaultMonthDays(regime, defShift, sectorCount, state.monthKey, state.offPattern);
+                    if (regimeChanged || genderChanged) {
+                        emp.days = buildDefaultMonthDays(regime, defShift, seedForEmp, state.monthKey, state.offPattern, state.regimes, gender);
                     } else {
                         emp.days = emp.days.map(d => (d === 'D' || d === 'F') ? d : defShift);
                     }
                 }
                 showToast('OK', `Dados de ${name} atualizados (Escala ${regime} • Turno ${defShift}).`);
             } else {
-                const newDays = buildDefaultMonthDays(regime, defShift, sectorCount, state.monthKey, state.offPattern);
+                const newDays = buildDefaultMonthDays(regime, defShift, seedForEmp, state.monthKey, state.offPattern, state.regimes, gender);
                 state.employees.push({
                     id: 'emp-' + Date.now(),
                     name,
+                    gender,
                     role,
                     sector,
                     regime,
@@ -2947,9 +3202,10 @@
             const cnpj = document.getElementById('cfg-cnpj')?.value.trim();
             if (comp) state.companyName = comp;
             if (cnpj) state.cnpj = cnpj;
-            state.offPattern = document.getElementById('cfg-off-pattern')?.value || 'consecutive';
+            state.offPattern = document.getElementById('cfg-off-pattern')?.value || 'intercalated';
             state.ruleMax6 = !!document.getElementById('cfg-rule-max6')?.checked;
             state.ruleSunday = !!document.getElementById('cfg-rule-sunday')?.checked;
+            state.ruleFemaleSunday = !!document.getElementById('cfg-rule-female-sunday')?.checked;
             saveState();
             syncFormControls();
             renderAll();
@@ -2994,7 +3250,7 @@
 
                 const secTr = document.createElement('tr');
                 secTr.className = 'bg-slate-200 font-bold';
-                secTr.innerHTML = `<td colspan="${totalDays + 3}" class="border border-slate-400 py-1 px-1.5 uppercase"><span style="display:inline-block;width:7px;height:7px;background:${secStyle.dot};margin-right:5px;vertical-align:middle;"></span>SETOR: ${secName} (${secEmps.length}) — Destaque Folga/Descanso: F / D</td>`;
+                secTr.innerHTML = `<td colspan="${totalDays + 3}" class="border border-slate-400 py-1 px-1.5 uppercase"><span style="display:inline-block;width:7px;height:7px;background:${secStyle.dot};margin-right:5px;vertical-align:middle;"></span>SETOR: ${secName} (${secEmps.length}) — Folgas destacadas com F (verde)</td>`;
                 tbody.appendChild(secTr);
 
                 secEmps.forEach(emp => {
@@ -3002,13 +3258,16 @@
                     const tr = document.createElement('tr');
                     const dayCells = emp.days.map(d => {
                         const isOff = (d === 'F' || d === 'D');
+                        const displayChar = isOff ? 'F' : d;
                         const cellStyle = isOff
                             ? 'background-color:#16A34A;box-shadow:inset 0 0 0 999px #16A34A;color:#FFFFFF;font-weight:900;-webkit-print-color-adjust:exact;print-color-adjust:exact;'
                             : '';
-                        return `<td${isOff ? ' bgcolor="#16A34A"' : ''} class="border border-slate-400 py-1 px-0.5 text-center font-mono-num font-bold${isOff ? ' print-folga' : ''}" style="${cellStyle}">${isOff ? 'F' : d}</td>`;
+                        return `<td${isOff ? ' bgcolor="#16A34A"' : ''} class="border border-slate-400 py-1 px-0.5 text-center font-mono-num font-bold${isOff ? ' print-folga' : ''}" style="${cellStyle}">${displayChar}</td>`;
                     }).join('');
                     tr.innerHTML = `
-                        <td class="border border-slate-400 py-1 px-1.5 font-semibold whitespace-nowrap">${emp.name} <span class="font-normal text-slate-600">(${emp.role})</span></td>
+                        <td class="border border-slate-400 py-1 px-1.5 font-semibold">
+                            <div class="whitespace-nowrap">${emp.name} <span class="font-normal text-slate-600">(${emp.role})</span></div>
+                        </td>
                         <td class="border border-slate-400 py-1 px-1 text-center font-mono-num font-bold">${emp.regime || '5x2'}</td>
                         ${dayCells}
                         <td class="border border-slate-400 py-1 px-1.5 text-right font-mono-num">${h.toFixed(1).replace('.0', '')}h</td>
@@ -3037,11 +3296,13 @@
             const cfgCnpj = document.getElementById('cfg-cnpj');
             if (cfgCnpj) cfgCnpj.value = state.cnpj || '';
             const cfgOff = document.getElementById('cfg-off-pattern');
-            if (cfgOff) cfgOff.value = state.offPattern || 'consecutive';
+            if (cfgOff) cfgOff.value = state.offPattern || 'intercalated';
             const cfgMax6 = document.getElementById('cfg-rule-max6');
             if (cfgMax6) cfgMax6.checked = !!state.ruleMax6;
             const cfgSun = document.getElementById('cfg-rule-sunday');
             if (cfgSun) cfgSun.checked = !!state.ruleSunday;
+            const cfgFemSun = document.getElementById('cfg-rule-female-sunday');
+            if (cfgFemSun) cfgFemSun.checked = state.ruleFemaleSunday !== false;
         }
 
         function renderAll() {
