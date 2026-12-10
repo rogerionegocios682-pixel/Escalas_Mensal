@@ -343,7 +343,7 @@
 
                         <div>
                             <label for="login-email" class="hg-label block mb-1">E-mail Corporativo</label>
-                            <input id="login-email" type="email" required autocomplete="username" value="rogerionegocios682@gmail.com" placeholder="usuario@empresa.com.br" class="hg-input w-full h-[36px] px-3 font-mono-num">
+                            <input id="login-email" type="email" required autocomplete="username" placeholder="usuario@empresa.com.br" class="hg-input w-full h-[36px] px-3 font-mono-num">
                         </div>
 
                         <div>
@@ -352,7 +352,7 @@
                                 <span class="font-mono-num text-[11px] text-[#64748B]">Acesso Master configurado</span>
                             </div>
                             <div class="relative">
-                                <input id="login-password" type="password" required autocomplete="current-password" value="Mudar@123" placeholder="••••••••" class="hg-input w-full h-[36px] pl-3 pr-16 font-mono-num">
+                                <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="hg-input w-full h-[36px] pl-3 pr-16 font-mono-num">
                                 <button type="button" onclick="togglePasswordField('login-password', this)" class="absolute right-2 top-1/2 -translate-y-1/2 font-mono-num text-[11px] text-[#64748B] hover:text-[#172033] px-1.5 py-0.5 rounded-[3px] hover:bg-slate-100 cursor-pointer">EXIBIR</button>
                             </div>
                         </div>
@@ -476,9 +476,7 @@
                         <button type="button" onclick="openOrgUserModal('company')" class="text-[11px] font-semibold text-[#D6A84B] hover:underline cursor-pointer">+ Empresa</button>
                     </div>
                     <select id="unit-selector" onchange="changeUnit(this.value)" class="w-full h-[32px] bg-[#23354B] border border-slate-600/60 rounded-[4px] px-2 text-[12.5px] text-white focus:outline-none focus:border-[#D6A84B]">
-                        <option value="Matriz — Loja 01 (Centro)">Matriz — Loja 01 (Centro)</option>
-                        <option value="Filial 02 — Zona Sul">Filial 02 — Zona Sul</option>
-                        <option value="Filial 03 — Shopping Norte">Filial 03 — Shopping Norte</option>
+                        <option value="ECOS BEACH E BEACH BAR">ECOS BEACH E BEACH BAR</option>
                     </select>
                 </div>
 
@@ -551,9 +549,9 @@
                     <div class="flex items-center gap-2 text-[13px] truncate">
                         <span class="font-semibold text-[#101B2B]">Herculano Gestor</span>
                         <span class="text-slate-300">/</span>
-                        <span id="topbar-company-name" class="font-semibold text-[#172033] truncate">Bistrô & Hotel Atlântico Ltda</span>
+                        <span id="topbar-company-name" class="font-semibold text-[#172033] truncate">ECOS BEACH E BEACH BAR</span>
                         <span class="hidden sm:inline text-slate-300">/</span>
-                        <span id="topbar-unit-pill" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#F4F6F9] border border-[#E2E8F0] text-[11.5px] font-medium text-[#64748B] truncate">Unidade Centro</span>
+                        <span id="topbar-unit-pill" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-[4px] bg-[#F4F6F9] border border-[#E2E8F0] text-[11.5px] font-medium text-[#64748B] truncate">ECOS BEACH E BEACH BAR</span>
                         <span class="text-slate-300">/</span>
                         <span id="topbar-breadcrumb" class="font-semibold text-[#23354B] truncate">Escala Semanal</span>
                     </div>
@@ -611,7 +609,7 @@
                     <!-- Identificação do Usuário Autenticado & Sair -->
                     <div class="flex items-center gap-2 pl-2 border-l border-[#E2E8F0]">
                         <div class="hidden md:flex flex-col text-right leading-tight">
-                            <span id="topbar-user-name" class="text-[12px] font-semibold text-[#172033]">Rafael Mendes</span>
+                            <span id="topbar-user-name" class="text-[12px] font-semibold text-[#172033]">Usuário</span>
                             <span id="topbar-user-role" class="text-[11px] text-[#64748B]">Administrador</span>
                         </div>
                         <button type="button" onclick="logoutSystem()" class="hg-btn-secondary h-[34px] px-2.5 hover:border-[#DC2626] hover:text-[#DC2626] inline-flex items-center gap-1 cursor-pointer" title="Encerrar sessão">
@@ -670,7 +668,7 @@
                                 <div class="flex flex-wrap items-center gap-2">
                                     <h1 class="hg-page-title">Escala Mensal por Setor (5x2 • 6x1 • 12x36)</h1>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] bg-white border border-[#E2E8F0] text-[12px] font-semibold text-[#172033]">
-                                        <span id="schedule-company-badge">Bistrô & Hotel Atlântico Ltda</span>
+                                        <span id="schedule-company-badge">ECOS BEACH E BEACH BAR</span>
                                         <button type="button" onclick="promptEditCompanyName()" class="text-[#23354B] hover:underline font-medium ml-1 cursor-pointer" title="Alterar nome da empresa na escala">[Editar]</button>
                                     </span>
                                 </div>
@@ -956,7 +954,7 @@
                                 </div>
                                     <div>
                                         <label class="hg-label block mb-1">CNPJ / Inscrição</label>
-                                        <input id="cfg-cnpj" type="text" value="12.345.678/0001-99" class="hg-input w-full h-[34px] px-2.5 font-mono-num">
+                                        <input id="cfg-cnpj" type="text" value="08.990.010/0004-76" class="hg-input w-full h-[34px] px-2.5 font-mono-num">
                                     </div>
                                 </div>
 
@@ -1265,7 +1263,7 @@
                     </div>
                     <div>
                         <label class="hg-label block mb-1">Senha de Acesso *</label>
-                        <input id="usr-password" type="password" required minlength="4" value="1234" placeholder="Mín. 4 caracteres" class="hg-input w-full h-[34px] px-2.5 font-mono-num">
+                        <input id="usr-password" type="password" required minlength="4" placeholder="Mín. 4 caracteres" class="hg-input w-full h-[34px] px-2.5 font-mono-num">
                     </div>
                 </div>
                 <div class="pt-2 flex justify-end gap-2 border-t border-[#E2E8F0]">
@@ -1317,8 +1315,8 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-400 pb-2.5 mb-3 gap-2">
                         <div>
                             <p class="font-mono-num text-[10px] uppercase tracking-wider text-slate-600">Herculano Gestor • Quadro Mensal de Escala por Setor (CCT PE001358/2026 • EC 141/26 • Art. 74 CLT)</p>
-                            <h2 class="text-sm font-bold text-slate-900 mt-0.5" id="doc-company">Bistrô & Hotel Atlântico Ltda — Unidade Centro</h2>
-                            <p class="font-mono-num text-[10px] text-slate-600" id="doc-cnpj">CNPJ: 12.345.678/0001-99</p>
+                            <h2 class="text-sm font-bold text-slate-900 mt-0.5" id="doc-company">ECOS BEACH E BEACH BAR</h2>
+                            <p class="font-mono-num text-[10px] text-slate-600" id="doc-cnpj">CNPJ: 08.990.010/0004-76</p>
                         </div>
                         <div class="sm:text-right font-mono-num text-[10px]">
                             <p class="font-bold text-slate-900" id="doc-period">Competência: Dezembro / 2026 (31 dias)</p>
@@ -1349,7 +1347,7 @@
          * Conformidade: Termo Aditivo CCT 2026/2028 (MTE PE001358/2026) & EC 141/2026
          * Regra 5x2: Intercalada com 2 folgas semanais, garantindo 1 Domingo a cada 4 semanas
          */
-        const STORAGE_KEY = 'escala_hg_v1_6_cct_state';
+        const STORAGE_KEY = 'escala_hg_v1_7_ecos_state';
         const DAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
         const MONTH_NAMES = {
             '2026-12': 'Dezembro / 2026',
@@ -1362,6 +1360,7 @@
 
         const DEFAULT_ROLES = [
             { name: 'Garçonete', sector: 'Salão & Atendimento' },
+            { name: 'Garçom', sector: 'Salão & Atendimento' },
             { name: 'Cummins', sector: 'Salão & Atendimento' },
             { name: 'Cozinheiro', sector: 'Cozinha & Pizzaria' },
             { name: 'Aux. Cozinha', sector: 'Cozinha & Pizzaria' },
@@ -1409,16 +1408,28 @@
         };
 
         const DEFAULT_EMPLOYEES = [
-            { id: 'emp-1', name: 'Camila Andrade', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '6x1', baseShift: 'T', salary: 2180.00, days: [] },
-            { id: 'emp-2', name: 'Lucas Ferreira', gender: 'M', sector: 'Salão & Atendimento', role: 'Cummins', regime: '6x1', baseShift: 'N', salary: 1850.00, days: [] },
-            { id: 'emp-3', name: 'Chef Roberto Lima', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Cozinheiro', regime: '6x1', baseShift: 'T', salary: 3250.00, days: [] },
-            { id: 'emp-4', name: 'Mariana Souza', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1960.00, days: [] },
-            { id: 'emp-5', name: 'Giovanni Rossi', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Pizzaiolo', regime: '6x1', baseShift: 'N', salary: 3100.00, days: [] },
-            { id: 'emp-6', name: 'Tiago Barros', gender: 'M', sector: 'Bar & Bebidas', role: 'Bar Man', regime: '6x1', baseShift: 'N', salary: 2540.00, days: [] },
-            { id: 'emp-7', name: 'Patrícia Gomes', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '6x1', baseShift: 'M', salary: 1980.00, days: [] },
-            { id: 'emp-8', name: 'Renato Oliveira', gender: 'M', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'P', salary: 2490.00, days: [] },
-            { id: 'emp-9', name: 'Carlos Eduardo', gender: 'M', sector: 'Estoque & Açougue', role: 'Açougueiro', regime: '5x2', baseShift: 'M', salary: 2680.00, days: [] },
-            { id: 'emp-10', name: 'Fernanda Nogueira', gender: 'F', sector: 'Administração & Gerência', role: 'Gerente', regime: '5x2', baseShift: 'S', salary: 4600.00, days: [] }
+            { id: 'emp-1', name: 'PAULA', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
+            { id: 'emp-2', name: 'WIL', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') },
+            { id: 'emp-3', name: 'ERON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMDMMFMDMMFMMMMMFMMDMMMDMMFMMMM'.split('') },
+            { id: 'emp-4', name: 'VITORIO', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'DMMFMMMMDMMFMMMMDMMFMMFMMDMMMMM'.split('') },
+            { id: 'emp-5', name: 'JEFERSON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMMDMMFMDMMFMMMMDMMFMMMMM'.split('') },
+            { id: 'emp-6', name: 'AUGUSTO', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Cozinheiro', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
+            { id: 'emp-7', name: 'POLIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') },
+            { id: 'emp-8', name: 'MICHELE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMDMMFMDMMFMMMMMFMMDMMMDMMFMMMM'.split('') },
+            { id: 'emp-9', name: 'RAPHAELA VITORIA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'DMMFMMMMDMMFMMMMDMMFMMFMMDMMMMM'.split('') },
+            { id: 'emp-10', name: 'JANAINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMMDMMFMDMMFMMMMDMMFMMMMM'.split('') },
+            { id: 'emp-11', name: 'LUCIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMDFMMMMMDFMMMMMMDFMMMMMDFMMMM'.split('') },
+            { id: 'emp-12', name: 'LENE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
+            { id: 'emp-13', name: 'MICHELE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') },
+            { id: 'emp-14', name: 'GABRIELA MARIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'MFMFMFMFMFMFMFMFMFMFMFMFMFMFMFM'.split('') },
+            { id: 'emp-15', name: 'JOES MARIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'FMFMFMFMFMFMFMFMFMFMFMFMFMFMFMF'.split('') },
+            { id: 'emp-16', name: 'WEMERSON', gender: 'M', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'MFMFMFMFMFMFMFMFMFMFMFMFMFMFMFM'.split('') },
+            { id: 'emp-17', name: 'VITORIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Garçonete', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'FMFMFMFMFMFMFMFMFMFMFMFMFMFMFMF'.split('') },
+            { id: 'emp-18', name: 'ALEXSANDRO', gender: 'M', sector: 'Hospedagem & Recepção', role: 'Serviços Gerais', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'DMMFMMMMDMMFMMMMFMMDMDMMFMMMMMM'.split('') },
+            { id: 'emp-19', name: 'JANIO', gender: 'M', sector: 'Manutenção & Gerais', role: 'Manutenção', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
+            { id: 'emp-20', name: 'SEVERINO', gender: 'M', sector: 'Manutenção & Gerais', role: 'Manutenção', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') },
+            { id: 'emp-21', name: 'ROGERIO HERCULANO', gender: 'M', sector: 'Administração & Gerência', role: 'Gerente', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMDMMDMMFMMMMDMMFMDMMFMMMMMM'.split('') },
+            { id: 'emp-22', name: 'ROMARIO CORDEIRO', gender: 'M', sector: 'Administração & Gerência', role: 'Aux. Administrativo', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MDMMFMMMMFMMDMDMMFMMMMDMMFMMMMM'.split('') }
         ];
 
         const DEFAULT_DEMAND = {
@@ -1432,15 +1443,10 @@
         };
 
         const DEFAULT_COMPANIES = [
-            { id: 'comp-1', name: 'Bistrô & Hotel Atlântico Ltda', unit: 'Unidade Centro — Hotel & Restaurante', cnpj: '12.345.678/0001-99' },
-            { id: 'comp-2', name: 'Bistrô & Hotel Atlântico Ltda', unit: 'Unidade Orla — Bar & Pizzaria', cnpj: '12.345.678/0002-70' },
-            { id: 'comp-3', name: 'Pousada Serra Verde Ltda', unit: 'Pousada Matriz — Hospedagem', cnpj: '33.987.654/0001-10' }
+            { id: 'comp-1', name: 'ECOS BEACH E BEACH BAR', unit: 'ECOS BEACH E BEACH BAR', cnpj: '08.990.010/0004-76' }
         ];
 
-        const DEFAULT_USERS = [
-            { id: 'usr-master', name: 'Rogério (Master)', email: 'rogerionegocios682@gmail.com', password: 'Mudar@123', role: 'Administrador Master', companyUnit: 'Unidade Centro — Hotel & Restaurante' },
-            { id: 'usr-1', name: 'Rafael Mendes', email: 'rafael.gestao@escala5x2.com.br', password: '1234', role: 'Administrador', companyUnit: 'Unidade Centro — Hotel & Restaurante' }
-        ];
+        const DEFAULT_USERS = [];
 
         function getMonthDaysCount(monthKey = '2026-12') {
             const [y, m] = monthKey.split('-').map(Number);
@@ -1460,10 +1466,10 @@
         function loadState() {
             const fallback = {
                 isAuthenticated: false,
-                activeUserId: 'usr-master',
-                companyName: 'Bistrô & Hotel Atlântico Ltda',
-                cnpj: '12.345.678/0001-99',
-                unit: 'Unidade Centro — Hotel & Restaurante',
+                activeUserId: '',
+                companyName: 'ECOS BEACH E BEACH BAR',
+                cnpj: '08.990.010/0004-76',
+                unit: 'ECOS BEACH E BEACH BAR',
                 legalStage: '2026',
                 monthKey: '2026-12',
                 monthSlice: 'ALL',
@@ -1477,11 +1483,13 @@
                 companies: JSON.parse(JSON.stringify(DEFAULT_COMPANIES)),
                 users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
                 employees: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES)),
-                demand: JSON.parse(JSON.stringify(DEFAULT_DEMAND))
+                demand: JSON.parse(JSON.stringify(DEFAULT_DEMAND)),
+                migratedFolgaUppercaseF: true,
+                migratedIntercalatedMax2Week: true
             };
             let merged = fallback;
             try {
-                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('escala_hg_v1_5_monthly_state');
+                const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     merged = Object.assign(fallback, parsed);
@@ -1495,9 +1503,6 @@
             }
             if (merged.ruleFemaleSunday === undefined) merged.ruleFemaleSunday = true;
             if (!Array.isArray(merged.users)) merged.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
-            if (!merged.users.some(u => u.email.toLowerCase() === 'rogerionegocios682@gmail.com')) {
-                merged.users.unshift(JSON.parse(JSON.stringify(DEFAULT_USERS[0])));
-            }
             if (!Array.isArray(merged.roles) || merged.roles.length === 0) merged.roles = JSON.parse(JSON.stringify(DEFAULT_ROLES));
             if (!Array.isArray(merged.shifts) || merged.shifts.length === 0) merged.shifts = JSON.parse(JSON.stringify(DEFAULT_SHIFTS));
             if (!Array.isArray(merged.regimes) || merged.regimes.length === 0) merged.regimes = JSON.parse(JSON.stringify(DEFAULT_REGIMES));
@@ -2321,7 +2326,7 @@
 
             // Cabeçalho Dinâmico com Dias do Mês (01..31 + Dia da Semana)
             let headHtml = `
-                <th class="sticky left-0 z-10 bg-[#F8FAFC] py-2 px-3 min-w-[245px] border-r border-[#E2E8F0]">Colaborador / Folgas (Dia & Data)</th>
+                <th class="sticky left-0 z-10 bg-[#F8FAFC] py-2 px-3 min-w-[245px] border-r border-[#E2E8F0]">Colaborador</th>
                 <th class="py-2 px-2 text-center w-[68px]">Escala</th>
             `;
             visibleDays.forEach(dIdx => {
@@ -2388,28 +2393,11 @@
                         ? (getRegimePattern(empRegime) === '5x2' ? 'Fem. • Dom 1×1' : 'Fem.')
                         : 'Masc.';
 
-                    const offBadgesHtml = visibleDays
-                        .filter(dIdx => emp.days[dIdx] === 'F' || emp.days[dIdx] === 'D')
-                        .map(dIdx => {
-                            const dowIdx = getDayOfWeekForMonthDay(state.monthKey, dIdx);
-                            const dayStr = String(dIdx + 1).padStart(2, '0');
-                            const dowStr = DAYS_SHORT[dowIdx];
-                            const isSun = dowIdx === 0;
-                            const badgeCls = isSun
-                                ? 'bg-amber-100 text-[#92400E] border-amber-300'
-                                : 'bg-emerald-100 text-[#14532D] border-emerald-300';
-                            return `<span class="inline-flex items-center px-1 py-[1px] rounded-[3px] border font-mono-num text-[9.5px] font-bold leading-none ${badgeCls}" title="Folga: ${dowStr}, ${dayStr}/${monthPart}/${yearPart}">${dowStr} ${dayStr}/${monthPart}</span>`;
-                        })
-                        .join('');
 
                     let cellsHtml = `
                         <td class="sticky left-0 z-10 bg-white py-1.5 px-3 border-r border-[#E2E8F0] align-top">
                             <div class="font-semibold text-[#172033] text-[12.5px] leading-tight">${emp.name}</div>
                             <div class="text-[11px] text-[#64748B] leading-tight mt-0.5">${emp.role} • ${genderLabel}</div>
-                            <div class="mt-1 flex flex-wrap items-center gap-1">
-                                <span class="text-[9.5px] font-bold uppercase text-[#15803D]">Folgas (F):</span>
-                                ${offBadgesHtml || '<span class="text-[9.5px] text-[#94A3B8]">Nenhuma no período</span>'}
-                            </div>
                         </td>
                         <td class="py-1.5 px-2 text-center">
                             <span class="font-mono-num text-[10.5px] font-semibold px-1.5 py-0.5 rounded-[4px] bg-[#101B2B] text-[#D6A84B]">${empRegime}</span>
@@ -3233,7 +3221,6 @@
 
             const tbody = document.getElementById('doc-tbody');
             tbody.innerHTML = '';
-            const [, docMonthPart] = (state.monthKey || '2026-12').split('-');
             SECTORS.forEach(secName => {
                 const secEmps = state.employees.filter(e => e.sector === secName);
                 if (secEmps.length === 0) return;
@@ -3247,14 +3234,6 @@
                 secEmps.forEach(emp => {
                     const h = calcEmployeeMonthlyHours(emp);
                     const tr = document.createElement('tr');
-                    const folgaListStr = emp.days
-                        .map((d, dIdx) => {
-                            if (d !== 'F' && d !== 'D') return null;
-                            const dowShort = DAYS_SHORT[getDayOfWeekForMonthDay(state.monthKey, dIdx)];
-                            return `${dowShort} ${String(dIdx + 1).padStart(2, '0')}/${docMonthPart}`;
-                        })
-                        .filter(Boolean)
-                        .join(' • ');
                     const dayCells = emp.days.map(d => {
                         const isOff = (d === 'F' || d === 'D');
                         const displayChar = isOff ? 'F' : d;
@@ -3266,7 +3245,6 @@
                     tr.innerHTML = `
                         <td class="border border-slate-400 py-1 px-1.5 font-semibold">
                             <div class="whitespace-nowrap">${emp.name} <span class="font-normal text-slate-600">(${emp.role})</span></div>
-                            <div style="font-size:7px;color:#15803D;font-weight:700;margin-top:1px;">Folgas (F): ${folgaListStr || '—'}</div>
                         </td>
                         <td class="border border-slate-400 py-1 px-1 text-center font-mono-num font-bold">${emp.regime || '5x2'}</td>
                         ${dayCells}
