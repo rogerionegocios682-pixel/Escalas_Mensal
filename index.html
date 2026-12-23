@@ -1421,29 +1421,31 @@
             'Administração & Gerência': { cls: 'off-sec-admin',   dot: '#DB2777', printBg: '#FCE7F3', printColor: '#9D174D' }
         };
 
+        // Escala Ecos Beach dezembro/2026 enviada por Rogerio (D/F = folga, aqui só F).
+        // Paula: camareira, setor Hospedagem (correção dele em 21/12/2026).
         const DEFAULT_EMPLOYEES = [
-            { id: 'emp-1', name: 'PAULA', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMFMMMMFMMFMMFMMFMMMMFMMF'.split('') },
-            { id: 'emp-2', name: 'WIL', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMMFMMMMMFMMMFMMMFMMFMMMFMMF'.split('') },
-            { id: 'emp-3', name: 'ERON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMFMMMFMMMMFMMMMFMMFMMF'.split('') },
-            { id: 'emp-4', name: 'VITORIO', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMFMMMFMMFMMMFMMFMMMFMMMFMMFM'.split('') },
-            { id: 'emp-5', name: 'JEFERSON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMFMMMFMMFMMMFMMFMMMF'.split('') },
-            { id: 'emp-6', name: 'AUGUSTO', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Cozinheiro', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMMFMMFMMMFMMFMMMFMMFMMF'.split('') },
-            { id: 'emp-7', name: 'POLIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMMMFMMFMMFMFMMMMMFMMFMF'.split('') },
-            { id: 'emp-8', name: 'MICHELE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMFMMMFMMFMMMMMMFMMMFMMFM'.split('') },
-            { id: 'emp-9', name: 'RAPHAELA VITORIA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
-            { id: 'emp-10', name: 'JANAINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMMMFMMMMFMMFMMFMMFMMMF'.split('') },
-            { id: 'emp-11', name: 'LUCIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMFMMMMFMMFMMFMMFMMMMFMMF'.split('') },
-            { id: 'emp-12', name: 'LENE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
-            { id: 'emp-13', name: 'MICHELE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMFMMMMMFMMMMFMMFMMFMMFMMFM'.split('') },
+            { id: 'emp-1', name: 'PAULA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMMFMMFMMMMFMMFMFMMFMMMMMM'.split('') },
+            { id: 'emp-2', name: 'WIL', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMMFMMFMFMMFMMMMFMMFMMMMM'.split('') },
+            { id: 'emp-3', name: 'ERON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMFMMFMMMMMFMMFMMMFMMFMMMM'.split('') },
+            { id: 'emp-4', name: 'VITORIO', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'FMMFMMMMFMMFMMMMFMMFMMMFMMFMMMM'.split('') },
+            { id: 'emp-5', name: 'JEFERSON', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMMMFMMFMFMMFMMMMFMMFMMMMM'.split('') },
+            { id: 'emp-6', name: 'AUGUSTO', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Cozinheiro', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMMFMMFMMMMFMMFMFMMFMMMMMM'.split('') },
+            { id: 'emp-7', name: 'POLIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMMFMMFMFMMMMFMMFMMFMMMMM'.split('') },
+            { id: 'emp-8', name: 'MICHELE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMFMMFMMMMMFMMFMMMFMMFMMMM'.split('') },
+            { id: 'emp-9', name: 'RAPHAELA VITORIA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'FMMFMMMFMMMMFMMMFMMFMMMFMMFMMMM'.split('') },
+            { id: 'emp-10', name: 'JANAINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMMMFMMFMFMMMMFMMFMMFMMMMM'.split('') },
+            { id: 'emp-11', name: 'LUCIANA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFFMMMMMMFFMMMMMFFMMMMMFFMMMM'.split('') },
+            { id: 'emp-12', name: 'LENE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMMFMMFMMMMFMMFMFMMFMMMMMM'.split('') },
+            { id: 'emp-13', name: 'MICHELE', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Camareira', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMMFMMFMFMMMMFMMFMMFMMMMM'.split('') },
             { id: 'emp-14', name: 'GABRIELA MARIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'MFMFMFMFMFMFMFMFMFMFMFMFMFMFMFM'.split('') },
             { id: 'emp-15', name: 'JOES MARIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'FMFMFMFMFMFMFMFMFMFMFMFMFMFMFMF'.split('') },
             { id: 'emp-16', name: 'WEMERSON', gender: 'M', sector: 'Hospedagem & Recepção', role: 'Recepcionista', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'MFMFMFMFMFMFMFMFMFMFMFMFMFMFMFM'.split('') },
             { id: 'emp-17', name: 'VITORIA', gender: 'F', sector: 'Hospedagem & Recepção', role: 'Garçonete', regime: '12x36', baseShift: 'M', salary: 1621.00, days: 'FMFMFMFMFMFMFMFMFMFMFMFMFMFMFMF'.split('') },
-            { id: 'emp-18', name: 'ALEXSANDRO', gender: 'M', sector: 'Hospedagem & Recepção', role: 'Serviços Gerais', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMFMMMFMMFMMMFMMMFMMFMMMFMMFM'.split('') },
-            { id: 'emp-19', name: 'JANIO', gender: 'M', sector: 'Manutenção & Gerais', role: 'Manutenção', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMFMMMFMMFMMMFMMFMMMF'.split('') },
-            { id: 'emp-20', name: 'SEVERINO', gender: 'M', sector: 'Manutenção & Gerais', role: 'Manutenção', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMFMMMMMFMMMMFMMFMMMFMMFMMF'.split('') },
-            { id: 'emp-21', name: 'ROGERIO HERCULANO', gender: 'M', sector: 'Administração & Gerência', role: 'Gerente', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMFMMMMMMFMMMFMMFMMMFMMFMF'.split('') },
-            { id: 'emp-22', name: 'ROMARIO CORDEIRO', gender: 'M', sector: 'Administração & Gerência', role: 'Aux. Administrativo', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMFMMMFMMFMMMFMMFMMMFMMFM'.split('') }
+            { id: 'emp-18', name: 'ALEXSANDRO', gender: 'M', sector: 'Hospedagem & Recepção', role: 'Serviços Gerais', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'FMMFMMMMFMMFMMMMFMMFMFMMFMMMMMM'.split('') },
+            { id: 'emp-19', name: 'JANIO', gender: 'M', sector: 'Manutenção & Gerais', role: 'Manutenção', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMMFMMFMMMMFMMFMFMMFMMMMMM'.split('') },
+            { id: 'emp-20', name: 'SEVERINO', gender: 'M', sector: 'Manutenção & Gerais', role: 'Manutenção', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMMFMMFMFMMFMMMMFMMFMMMMM'.split('') },
+            { id: 'emp-21', name: 'ROGERIO HERCULANO', gender: 'M', sector: 'Administração & Gerência', role: 'Gerente', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMFMMFMMFMMMMFMMFMFMMFMMMMMM'.split('') },
+            { id: 'emp-22', name: 'ROMARIO CORDEIRO', gender: 'M', sector: 'Administração & Gerência', role: 'Aux. Administrativo', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMMFMMFMFMMFMMMMFMMFMMMMM'.split('') }
         ];
 
         const DEFAULT_DEMAND = {
@@ -1537,6 +1539,7 @@
                 // migrar; no estado novo os 9 já vêm acima e a migração não duplica.
                 seededPizzariaEmployeesV1: false,
                 appliedPizzariaScaleDec16_31V1: false,
+                repairedEcosDec2026V1: false,
                 demand: JSON.parse(JSON.stringify(DEFAULT_DEMAND)),
                 demandByCompany: { [ECOS_UNIT]: JSON.parse(JSON.stringify(DEFAULT_DEMAND)) },
                 migratedFolgaUppercaseF: true,
@@ -1572,39 +1575,6 @@
             }
             if (!Array.isArray(merged.employees)) merged.employees = [];
             merged.employees.forEach(emp => { if (!emp.companyUnit) emp.companyUnit = ECOS_UNIT; });
-            // Migração única: aparelhos com estado salvo (só Ecos) recebem os
-            // 9 colaboradores da Pizzaria sem duplicar e sem mexer nos 22 da Ecos.
-            // A flag evita ressuscitar quem for excluído depois no cadastro.
-            if (!merged.seededPizzariaEmployeesV1) {
-                DEFAULT_PIZZARIA_EMPLOYEES.forEach(def => {
-                    if (!merged.employees.some(emp => emp.id === def.id)) {
-                        merged.employees.push(JSON.parse(JSON.stringify(def)));
-                    }
-                });
-                merged.seededPizzariaEmployeesV1 = true;
-            }
-            if (!merged.roles.some(r => r.name === 'Caixa')) {
-                merged.roles.push({ name: 'Caixa', sector: 'Salão & Atendimento' });
-            }
-
-            // Migração única: aplica a escala aprovada 16-31/12/2026 nos 9 da
-            // Pizzaria em aparelhos com estado salvo, sem mexer nos 22 da Ecos
-            // nem nos dias 01-15. Só em dezembro/2026; depois a flag impede
-            // sobrescrever edições manuais posteriores.
-            if (!merged.appliedPizzariaScaleDec16_31V1 && (merged.monthKey || '2026-12') === '2026-12') {
-                merged.employees.forEach(emp => {
-                    if (emp.companyUnit !== PIZZARIA_UNIT) return;
-                    const approved = PIZZARIA_SCALE_DEC_16_31_2026[(emp.name || '').trim().toUpperCase()];
-                    if (!approved) return;
-                    if (!Array.isArray(emp.days) || emp.days.length !== 31) {
-                        const def = DEFAULT_PIZZARIA_EMPLOYEES.find(d => d.id === emp.id);
-                        emp.days = def ? def.days.slice() : Array(31).fill(emp.baseShift || 'M');
-                    }
-                    for (let i = 0; i < 16; i++) emp.days[15 + i] = approved[i];
-                });
-                merged.appliedPizzariaScaleDec16_31V1 = true;
-            }
-
             const totalDays = getMonthDaysCount(merged.monthKey || '2026-12');
             const femaleSeedsBySector = {};
             const needFolgaMigration = !merged.migratedFolgaUppercaseF;
@@ -1650,6 +1620,62 @@
             merged.migratedIntercalatedMax2Week = true;
             merged.migratedFemaleSundayAlternation = true;
             merged.migratedDistributedOffsV163 = true;
+            // (Pizzaria e reparo Ecos rodam depois das migrações genéricas,
+            // para nenhuma regeneração apagar escala aprovada/restaurada.)
+            // Migração única: aparelhos com estado salvo (só Ecos) recebem os
+            // 9 colaboradores da Pizzaria sem duplicar e sem mexer nos 22 da Ecos.
+            // A flag evita ressuscitar quem for excluído depois no cadastro.
+            if (!merged.seededPizzariaEmployeesV1) {
+                DEFAULT_PIZZARIA_EMPLOYEES.forEach(def => {
+                    if (!merged.employees.some(emp => emp.id === def.id)) {
+                        merged.employees.push(JSON.parse(JSON.stringify(def)));
+                    }
+                });
+                merged.seededPizzariaEmployeesV1 = true;
+            }
+            if (!merged.roles.some(r => r.name === 'Caixa')) {
+                merged.roles.push({ name: 'Caixa', sector: 'Salão & Atendimento' });
+            }
+
+            // Migração única: aplica a escala aprovada 16-31/12/2026 nos 9 da
+            // Pizzaria em aparelhos com estado salvo, sem mexer nos 22 da Ecos
+            // nem nos dias 01-15. Só em dezembro/2026; depois a flag impede
+            // sobrescrever edições manuais posteriores.
+            if ((!merged.appliedPizzariaScaleDec16_31V1 || needDistributedOffsMigration || needIntercalatedMigration || needFemaleSundayMigration) && (merged.monthKey || '2026-12') === '2026-12') {
+                merged.employees.forEach(emp => {
+                    if (emp.companyUnit !== PIZZARIA_UNIT) return;
+                    const approved = PIZZARIA_SCALE_DEC_16_31_2026[(emp.name || '').trim().toUpperCase()];
+                    if (!approved) return;
+                    if (!Array.isArray(emp.days) || emp.days.length !== 31) {
+                        const def = DEFAULT_PIZZARIA_EMPLOYEES.find(d => d.id === emp.id);
+                        emp.days = def ? def.days.slice() : Array(31).fill(emp.baseShift || 'M');
+                    }
+                    for (let i = 0; i < 16; i++) emp.days[15 + i] = approved[i];
+                });
+                merged.appliedPizzariaScaleDec16_31V1 = true;
+            }
+
+            // Reparo único (23/12/2026): a escala Ecos de dezembro apareceu
+            // desfeita no aparelho (cozinha quase sem folgas, 218-235h).
+            // Restaura os dias de dezembro/2026 dos 22 da Ecos a partir da
+            // escala enviada por Rogerio (DEFAULT_EMPLOYEES), sem mexer nos
+            // 9 da Pizzaria. Só em dezembro/2026; em outro mês a flag fica
+            // pendente e o reparo roda quando voltar para dezembro.
+            if ((!merged.repairedEcosDec2026V1 || needDistributedOffsMigration || needIntercalatedMigration || needFemaleSundayMigration) && (merged.monthKey || '2026-12') === '2026-12') {
+                merged.employees.forEach(emp => {
+                    if ((emp.companyUnit || ECOS_UNIT) !== ECOS_UNIT) return;
+                    let def = DEFAULT_EMPLOYEES.find(d => d.id === emp.id);
+                    if (!def) {
+                        const nm = (emp.name || '').trim().toUpperCase();
+                        def = DEFAULT_EMPLOYEES.find(d => d.name === nm && d.sector === emp.sector)
+                           || (nm === 'PAULA' ? DEFAULT_EMPLOYEES[0] : null);
+                    }
+                    if (!def) return;
+                    emp.days = def.days.slice();
+                    if (def.id === 'emp-1') { emp.sector = def.sector; emp.role = def.role; }
+                });
+                merged.repairedEcosDec2026V1 = true;
+            }
             return merged;
         }
 
