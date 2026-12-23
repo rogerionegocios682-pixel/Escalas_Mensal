@@ -1374,6 +1374,7 @@
         const DEFAULT_ROLES = [
             { name: 'Garçonete', sector: 'Salão & Atendimento' },
             { name: 'Garçom', sector: 'Salão & Atendimento' },
+            { name: 'Caixa', sector: 'Salão & Atendimento' },
             { name: 'Cummins', sector: 'Salão & Atendimento' },
             { name: 'Cozinheiro', sector: 'Cozinha & Pizzaria' },
             { name: 'Aux. Cozinha', sector: 'Cozinha & Pizzaria' },
@@ -1455,8 +1456,28 @@
             'Administração & Gerência': [1,1,1,1,1,1,1,1,1,1,0,0,0]
         };
 
+        const ECOS_UNIT = 'ECOS BEACH E BEACH BAR';
+        const PIZZARIA_UNIT = 'PIZZARIA DA HORA';
         const DEFAULT_COMPANIES = [
-            { id: 'comp-1', name: 'ECOS BEACH E BEACH BAR', unit: 'ECOS BEACH E BEACH BAR', cnpj: '08.990.010/0004-76' }
+            { id: 'comp-1', name: 'ECOS BEACH E BEACH BAR', unit: ECOS_UNIT, cnpj: '08.990.010/0004-76' },
+            { id: 'comp-2', name: 'PIZZARIA DA HORA', unit: PIZZARIA_UNIT, cnpj: '' }
+        ];
+        // Colaboradores iniciais da Ecos Beach (22), separados dos da Pizzaria.
+        DEFAULT_EMPLOYEES.forEach(emp => { emp.companyUnit = ECOS_UNIT; });
+
+        // Pizzaria da Hora (9) — informado por Rogerio em 23/12/2026.
+        // Regime/turno/salário seguem o padrão atual do sistema (5x2, manhã,
+        // R$ 1.621,00) por ainda não terem sido informados; são editáveis no cadastro.
+        const DEFAULT_PIZZARIA_EMPLOYEES = [
+            { id: 'emp-pizzaria-1', companyUnit: PIZZARIA_UNIT, name: 'DANIEL', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Pizzaiolo', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMMFMMMMMFMMMFMMMFMMFMMMFMMF'.split('') },
+            { id: 'emp-pizzaria-2', companyUnit: PIZZARIA_UNIT, name: 'JAQUELINE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Pizza', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMFMMMMFMMFMMFMMFMMMMFMMF'.split('') },
+            { id: 'emp-pizzaria-3', companyUnit: PIZZARIA_UNIT, name: 'EVELINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMFMMMFMMFMMMMMMFMMMFMMFM'.split('') },
+            { id: 'emp-pizzaria-4', companyUnit: PIZZARIA_UNIT, name: 'KAREN', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMMMFMMFMMFMFMMMMMFMMFMF'.split('') },
+            { id: 'emp-pizzaria-5', companyUnit: PIZZARIA_UNIT, name: 'CLAUDIANE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMMMFMMMMFMMFMMFMMFMMMF'.split('') },
+            { id: 'emp-pizzaria-6', companyUnit: PIZZARIA_UNIT, name: 'DAIANE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
+            { id: 'emp-pizzaria-7', companyUnit: PIZZARIA_UNIT, name: 'MARIA', gender: 'F', sector: 'Salão & Atendimento', role: 'Caixa', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
+            { id: 'emp-pizzaria-8', companyUnit: PIZZARIA_UNIT, name: 'YSTER', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMFMMMFMMMMFMMMMFMMFMMF'.split('') },
+            { id: 'emp-pizzaria-9', companyUnit: PIZZARIA_UNIT, name: 'GABRIELA', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMFMMMFMMFMMMMMMFMMMFMMFM'.split('') }
         ];
 
         const DEFAULT_USERS = [];
@@ -1495,8 +1516,12 @@
                 regimes: JSON.parse(JSON.stringify(DEFAULT_REGIMES)),
                 companies: JSON.parse(JSON.stringify(DEFAULT_COMPANIES)),
                 users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
-                employees: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES)),
+                employees: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES.concat(DEFAULT_PIZZARIA_EMPLOYEES))),
+                // false de propósito: estado salvo antigo não tem a flag e precisa
+                // migrar; no estado novo os 9 já vêm acima e a migração não duplica.
+                seededPizzariaEmployeesV1: false,
                 demand: JSON.parse(JSON.stringify(DEFAULT_DEMAND)),
+                demandByCompany: { [ECOS_UNIT]: JSON.parse(JSON.stringify(DEFAULT_DEMAND)) },
                 migratedFolgaUppercaseF: true,
                 migratedIntercalatedMax2Week: true,
                 migratedFemaleSundayAlternation: true,
@@ -1521,6 +1546,29 @@
             if (!Array.isArray(merged.roles) || merged.roles.length === 0) merged.roles = JSON.parse(JSON.stringify(DEFAULT_ROLES));
             if (!Array.isArray(merged.shifts) || merged.shifts.length === 0) merged.shifts = JSON.parse(JSON.stringify(DEFAULT_SHIFTS));
             if (!Array.isArray(merged.regimes) || merged.regimes.length === 0) merged.regimes = JSON.parse(JSON.stringify(DEFAULT_REGIMES));
+            if (!Array.isArray(merged.companies)) merged.companies = [];
+            DEFAULT_COMPANIES.forEach(def => {
+                if (!merged.companies.some(c => c.unit === def.unit)) merged.companies.push(JSON.parse(JSON.stringify(def)));
+            });
+            if (!merged.demandByCompany || typeof merged.demandByCompany !== 'object') {
+                merged.demandByCompany = { [ECOS_UNIT]: merged.demand || JSON.parse(JSON.stringify(DEFAULT_DEMAND)) };
+            }
+            if (!Array.isArray(merged.employees)) merged.employees = [];
+            merged.employees.forEach(emp => { if (!emp.companyUnit) emp.companyUnit = ECOS_UNIT; });
+            // Migração única: aparelhos com estado salvo (só Ecos) recebem os
+            // 9 colaboradores da Pizzaria sem duplicar e sem mexer nos 22 da Ecos.
+            // A flag evita ressuscitar quem for excluído depois no cadastro.
+            if (!merged.seededPizzariaEmployeesV1) {
+                DEFAULT_PIZZARIA_EMPLOYEES.forEach(def => {
+                    if (!merged.employees.some(emp => emp.id === def.id)) {
+                        merged.employees.push(JSON.parse(JSON.stringify(def)));
+                    }
+                });
+                merged.seededPizzariaEmployeesV1 = true;
+            }
+            if (!merged.roles.some(r => r.name === 'Caixa')) {
+                merged.roles.push({ name: 'Caixa', sector: 'Salão & Atendimento' });
+            }
 
             const totalDays = getMonthDaysCount(merged.monthKey || '2026-12');
             const femaleSeedsBySector = {};
@@ -1598,6 +1646,20 @@
             } catch (e) {
                 console.warn('Falha ao persistir estado local:', e);
             }
+        }
+
+        function currentEmployees() {
+            return (state.employees || []).filter(emp => (emp.companyUnit || ECOS_UNIT) === state.unit);
+        }
+
+        function currentDemand() {
+            if (!state.demandByCompany) state.demandByCompany = {};
+            if (!state.demandByCompany[state.unit]) {
+                state.demandByCompany[state.unit] = state.unit === ECOS_UNIT
+                    ? (state.demand || JSON.parse(JSON.stringify(DEFAULT_DEMAND)))
+                    : JSON.parse(JSON.stringify(DEFAULT_DEMAND));
+            }
+            return state.demandByCompany[state.unit];
         }
 
         function getCurrentDivisor() {
@@ -2390,7 +2452,7 @@
             `;
             theadRow.innerHTML = headHtml;
 
-            const filtered = state.employees.filter(emp => {
+            const filtered = currentEmployees().filter(emp => {
                 const empRegime = emp.regime || '5x2';
                 const matchSector = sectorFilter === 'ALL' || emp.sector === sectorFilter;
                 const matchRegime = regimeFilter === 'ALL' || empRegime === regimeFilter;
@@ -2494,7 +2556,7 @@
 
             const footerCount = document.getElementById('schedule-footer-count');
             if (footerCount) {
-                footerCount.textContent = `Competência ${getMonthLabel(state.monthKey)} • Exibindo ${filtered.length} de ${state.employees.length} colaboradores agrupados por setor`;
+                footerCount.textContent = `Competência ${getMonthLabel(state.monthKey)} • Exibindo ${filtered.length} de ${currentEmployees().length} colaboradores agrupados por setor`;
             }
         }
 
@@ -2514,7 +2576,7 @@
             const shiftCodes = (state.shifts || DEFAULT_SHIFTS).map(s => s.code);
             let sectorCounter = 0;
             let female5x2Counter = 0;
-            state.employees.forEach((emp, idx) => {
+            currentEmployees().forEach((emp, idx) => {
                 if (emp.sector === sectorName) {
                     const baseShift = emp.baseShift || emp.days.find(d => shiftCodes.includes(d)) || 'M';
                     const pattern = getRegimePattern(emp.regime || '5x2');
@@ -2537,7 +2599,7 @@
             const shiftCodes = (state.shifts || DEFAULT_SHIFTS).map(s => s.code);
             const sectorCounters = {};
             const female5x2Counters = {};
-            state.employees.forEach((emp, idx) => {
+            currentEmployees().forEach((emp, idx) => {
                 const sec = emp.sector || 'Geral';
                 sectorCounters[sec] = (sectorCounters[sec] || 0);
                 female5x2Counters[sec] = (female5x2Counters[sec] || 0);
@@ -2557,7 +2619,7 @@
             const shiftCodes = (state.shifts || DEFAULT_SHIFTS).map(s => s.code);
             const sectorCounters = {};
             const female5x2Counters = {};
-            state.employees.forEach((emp, idx) => {
+            currentEmployees().forEach((emp, idx) => {
                 const sec = emp.sector || 'Geral';
                 sectorCounters[sec] = (sectorCounters[sec] || 0);
                 female5x2Counters[sec] = (female5x2Counters[sec] || 0);
@@ -2579,7 +2641,7 @@
            COBERTURA HORÁRIA & FLUXO PDV
            ================================================================= */
         function countActiveInHour(sector, dayIdx, hourIdx) {
-            return state.employees.reduce((count, emp) => {
+            return currentEmployees().reduce((count, emp) => {
                 if (emp.sector !== sector) return count;
                 const code = emp.days[dayIdx];
                 const meta = getShiftMeta(code);
@@ -2599,7 +2661,8 @@
                 let rowHtml = `<td class="py-2 px-3.5 text-left font-semibold text-[#172033]">${sec}</td>`;
                 HOURS.forEach((_, hIdx) => {
                     const active = countActiveInHour(sec, dayIdx, hIdx);
-                    const req = (state.demand[sec] && state.demand[sec][hIdx]) || 0;
+                    const demand = currentDemand();
+                    const req = (demand[sec] && demand[sec][hIdx]) || 0;
                     let cls = 'hm-ok';
                     if (active < req) cls = 'hm-crit';
                     else if (active === req && req > 0) cls = 'hm-warn';
@@ -2650,7 +2713,7 @@
                 const [sec, vals] = line.split(';');
                 if (sec && vals && SECTORS.includes(sec.trim())) {
                     const nums = vals.split(',').map(n => Math.max(0, Number(n.trim()) || 0));
-                    if (nums.length >= 13) state.demand[sec.trim()] = nums.slice(0, 13);
+                    if (nums.length >= 13) currentDemand()[sec.trim()] = nums.slice(0, 13);
                 }
             });
             saveState();
@@ -2671,7 +2734,7 @@
 
             const shiftCodes = (state.shifts || DEFAULT_SHIFTS).map(s => s.code);
             tbody.innerHTML = '';
-            state.employees.forEach(emp => {
+            currentEmployees().forEach(emp => {
                 const oldHour = emp.salary / 220;
                 const newHour = emp.salary / divisor;
                 const baseShift = emp.baseShift || emp.days.find(d => shiftCodes.includes(d)) || 'M';
@@ -2819,15 +2882,15 @@
                 return;
             }
 
-            const duplicate = state.employees.some(e => e.id !== id && e.name.toLowerCase() === name.toLowerCase() && e.sector === sector);
+            const duplicate = currentEmployees().some(e => e.id !== id && e.name.toLowerCase() === name.toLowerCase() && e.sector === sector);
             if (duplicate) {
                 err.textContent = 'Já existe um colaborador com este nome cadastrado neste setor.';
                 err.classList.remove('hidden');
                 return;
             }
 
-            const sectorCount = state.employees.filter(e => e.id !== id && e.sector === sector).length;
-            const female5x2Count = state.employees.filter(e => e.id !== id && e.sector === sector && e.gender === 'F' && getRegimePattern(e.regime || '5x2') === '5x2').length;
+            const sectorCount = currentEmployees().filter(e => e.id !== id && e.sector === sector).length;
+            const female5x2Count = currentEmployees().filter(e => e.id !== id && e.sector === sector && e.gender === 'F' && getRegimePattern(e.regime || '5x2') === '5x2').length;
             const seedForEmp = (gender === 'F' && getRegimePattern(regime) === '5x2') ? female5x2Count : sectorCount;
 
             if (id) {
@@ -2843,16 +2906,17 @@
                     emp.gender = gender;
                     emp.salary = salary;
                     if (regimeChanged || genderChanged) {
-                        emp.days = buildDefaultMonthDays(regime, defShift, seedForEmp, state.monthKey, state.offPattern, state.regimes, gender, null, state.employees.indexOf(emp));
+                        emp.days = buildDefaultMonthDays(regime, defShift, seedForEmp, state.monthKey, state.offPattern, state.regimes, gender, null, currentEmployees().indexOf(emp));
                     } else {
                         emp.days = emp.days.map(d => (d === 'D' || d === 'F') ? d : defShift);
                     }
                 }
                 showToast('OK', `Dados de ${name} atualizados (Escala ${regime} • Turno ${defShift}).`);
             } else {
-                const newDays = buildDefaultMonthDays(regime, defShift, seedForEmp, state.monthKey, state.offPattern, state.regimes, gender, null, state.employees.length);
+                const newDays = buildDefaultMonthDays(regime, defShift, seedForEmp, state.monthKey, state.offPattern, state.regimes, gender, null, currentEmployees().length);
                 state.employees.push({
                     id: 'emp-' + Date.now(),
+                    companyUnit: state.unit,
                     name,
                     gender,
                     role,
@@ -3175,6 +3239,10 @@
             const unit = document.getElementById('org-unit').value.trim();
             const cnpj = document.getElementById('org-cnpj').value.trim();
             const setActive = document.getElementById('org-set-active').checked;
+            if ((state.companies || []).some(c => c.unit.toLowerCase() === unit.toLowerCase())) {
+                showToast('WARN', 'Esta empresa/unidade já está cadastrada.');
+                return;
+            }
 
             const newComp = { id: 'comp-' + Date.now(), name, unit, cnpj };
             state.companies.push(newComp);
@@ -3266,7 +3334,7 @@
             const tbody = document.getElementById('doc-tbody');
             tbody.innerHTML = '';
             SECTORS.forEach(secName => {
-                const secEmps = state.employees.filter(e => e.sector === secName);
+                const secEmps = currentEmployees().filter(e => e.sector === secName);
                 if (secEmps.length === 0) return;
                 const secStyle = SECTOR_OFF_STYLES[secName] || { printBg: '#E2E8F0', printColor: '#1E293B', dot: '#475569' };
 
@@ -3349,18 +3417,19 @@
             }
 
             const kpiEmp = document.getElementById('kpi-employees');
-            if (kpiEmp) kpiEmp.textContent = String(state.employees.length);
+            if (kpiEmp) kpiEmp.textContent = String(currentEmployees().length);
 
-            const totalOffDays = state.employees.reduce((sum, emp) => sum + emp.days.filter(d => d === 'D' || d === 'F').length, 0);
+            const totalOffDays = currentEmployees().reduce((sum, emp) => sum + emp.days.filter(d => d === 'D' || d === 'F').length, 0);
             const kpiOff = document.getElementById('kpi-offdays');
             if (kpiOff) kpiOff.textContent = String(totalOffDays);
 
             const activeDayIdx = Number(document.getElementById('heatmap-day-select')?.value || 0);
             let gaps = 0;
+            const demand = currentDemand();
             SECTORS.forEach(sec => {
                 HOURS.forEach((_, hIdx) => {
                     const active = countActiveInHour(sec, activeDayIdx, hIdx);
-                    const req = (state.demand[sec] && state.demand[sec][hIdx]) || 0;
+                    const req = (demand[sec] && demand[sec][hIdx]) || 0;
                     if (active < req) gaps++;
                 });
             });
@@ -3375,7 +3444,7 @@
                     : 'text-[11px] font-medium px-2 py-0.5 rounded-[4px] bg-amber-50 text-[#D97706] border border-amber-200';
             }
 
-            const conflicts = state.employees.filter(e => !auditEmployeeMonth(e).valid).length;
+            const conflicts = currentEmployees().filter(e => !auditEmployeeMonth(e).valid).length;
             const kpiConf = document.getElementById('kpi-conflicts');
             if (kpiConf) {
                 kpiConf.textContent = conflicts === 0 ? '0 pendências' : `${conflicts} pendência(s)`;
