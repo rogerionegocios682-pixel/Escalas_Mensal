@@ -1469,16 +1469,32 @@
         // Regime/turno/salário seguem o padrão atual do sistema (5x2, manhã,
         // R$ 1.621,00) por ainda não terem sido informados; são editáveis no cadastro.
         const DEFAULT_PIZZARIA_EMPLOYEES = [
-            { id: 'emp-pizzaria-1', companyUnit: PIZZARIA_UNIT, name: 'DANIEL', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Pizzaiolo', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMMFMMMMMFMMMFMMMFMMFMMMFMMF'.split('') },
-            { id: 'emp-pizzaria-2', companyUnit: PIZZARIA_UNIT, name: 'JAQUELINE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Pizza', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMFMMMMFMMFMMFMMFMMMMFMMF'.split('') },
-            { id: 'emp-pizzaria-3', companyUnit: PIZZARIA_UNIT, name: 'EVELINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMFMMMFMMFMMMMMMFMMMFMMFM'.split('') },
-            { id: 'emp-pizzaria-4', companyUnit: PIZZARIA_UNIT, name: 'KAREN', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMMMFMMFMMFMFMMMMMFMMFMF'.split('') },
-            { id: 'emp-pizzaria-5', companyUnit: PIZZARIA_UNIT, name: 'CLAUDIANE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMMMFMMMMFMMFMMFMMFMMMF'.split('') },
-            { id: 'emp-pizzaria-6', companyUnit: PIZZARIA_UNIT, name: 'DAIANE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
-            { id: 'emp-pizzaria-7', companyUnit: PIZZARIA_UNIT, name: 'MARIA', gender: 'F', sector: 'Salão & Atendimento', role: 'Caixa', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMF'.split('') },
-            { id: 'emp-pizzaria-8', companyUnit: PIZZARIA_UNIT, name: 'YSTER', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMFMMMFMMMMFMMMMFMMFMMF'.split('') },
-            { id: 'emp-pizzaria-9', companyUnit: PIZZARIA_UNIT, name: 'GABRIELA', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMFMMMFMMFMMMMMMFMMMFMMFM'.split('') }
+            { id: 'emp-pizzaria-1', companyUnit: PIZZARIA_UNIT, name: 'DANIEL', gender: 'M', sector: 'Cozinha & Pizzaria', role: 'Pizzaiolo', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMFMMMFMMMMMFMMFMMMMFMMFMMMFMMM'.split('') },
+            { id: 'emp-pizzaria-2', companyUnit: PIZZARIA_UNIT, name: 'JAQUELINE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Pizza', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMFMMMMFMMMFMMMMFMMMFMMFM'.split('') },
+            { id: 'emp-pizzaria-3', companyUnit: PIZZARIA_UNIT, name: 'EVELINA', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMFMMMFMMMMMMFMMMMMFMFMFM'.split('') },
+            { id: 'emp-pizzaria-4', companyUnit: PIZZARIA_UNIT, name: 'KAREN', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMMMFMMFMMMMFMFMMFMMMFMM'.split('') },
+            { id: 'emp-pizzaria-5', companyUnit: PIZZARIA_UNIT, name: 'CLAUDIANE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMMMFMMFMMFMFMMMMMFMMMM'.split('') },
+            { id: 'emp-pizzaria-6', companyUnit: PIZZARIA_UNIT, name: 'DAIANE', gender: 'F', sector: 'Cozinha & Pizzaria', role: 'Aux. Cozinha', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMMMMFMFMFMMMM'.split('') },
+            { id: 'emp-pizzaria-7', companyUnit: PIZZARIA_UNIT, name: 'MARIA', gender: 'F', sector: 'Salão & Atendimento', role: 'Caixa', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMMMFMMMFMMMFMMFMMFMMMFMMMFMMM'.split('') },
+            { id: 'emp-pizzaria-8', companyUnit: PIZZARIA_UNIT, name: 'YSTER', gender: 'M', sector: 'Salão & Atendimento', role: 'Garçom', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MMMFMMMFMMFMMMFMMFMMFMMMMFMMFMM'.split('') },
+            { id: 'emp-pizzaria-9', companyUnit: PIZZARIA_UNIT, name: 'GABRIELA', gender: 'F', sector: 'Salão & Atendimento', role: 'Garçonete', regime: '5x2', baseShift: 'M', salary: 1621.00, days: 'MFMMFMMMFMMMFMMFMMFMMFMMMMFMMMM'.split('') }
         ];
+
+
+        // Escala Pizzaria da Hora 16-31/12/2026 aprovada (Excel/PDF):
+        // M = trabalha, F = folga; 24/12 e 25/12 normais (7 trabalhando)
+        // e 31/12 ninguém folga (9 trabalhando).
+        const PIZZARIA_SCALE_DEC_16_31_2026 = {
+            'DANIEL': 'FMMMMFMMFMMMFMMM',
+            'JAQUELINE': 'MMFMMMMFMMMFMMFM',
+            'EVELINA': 'MMMMFMMMMMFMFMFM',
+            'KAREN': 'MMMMFMFMMFMMMFMM',
+            'CLAUDIANE': 'FMMFMFMMMMMFMMMM',
+            'DAIANE': 'MFMMMMMFMFMFMMMM',
+            'MARIA': 'MFMMFMMMFMMMFMMM',
+            'YSTER': 'MMFMMFMMMMFMMFMM',
+            'GABRIELA': 'FMMFMMFMMMMFMMMM'
+        };
 
         const DEFAULT_USERS = [];
 
@@ -1520,6 +1536,7 @@
                 // false de propósito: estado salvo antigo não tem a flag e precisa
                 // migrar; no estado novo os 9 já vêm acima e a migração não duplica.
                 seededPizzariaEmployeesV1: false,
+                appliedPizzariaScaleDec16_31V1: false,
                 demand: JSON.parse(JSON.stringify(DEFAULT_DEMAND)),
                 demandByCompany: { [ECOS_UNIT]: JSON.parse(JSON.stringify(DEFAULT_DEMAND)) },
                 migratedFolgaUppercaseF: true,
@@ -1568,6 +1585,24 @@
             }
             if (!merged.roles.some(r => r.name === 'Caixa')) {
                 merged.roles.push({ name: 'Caixa', sector: 'Salão & Atendimento' });
+            }
+
+            // Migração única: aplica a escala aprovada 16-31/12/2026 nos 9 da
+            // Pizzaria em aparelhos com estado salvo, sem mexer nos 22 da Ecos
+            // nem nos dias 01-15. Só em dezembro/2026; depois a flag impede
+            // sobrescrever edições manuais posteriores.
+            if (!merged.appliedPizzariaScaleDec16_31V1 && (merged.monthKey || '2026-12') === '2026-12') {
+                merged.employees.forEach(emp => {
+                    if (emp.companyUnit !== PIZZARIA_UNIT) return;
+                    const approved = PIZZARIA_SCALE_DEC_16_31_2026[(emp.name || '').trim().toUpperCase()];
+                    if (!approved) return;
+                    if (!Array.isArray(emp.days) || emp.days.length !== 31) {
+                        const def = DEFAULT_PIZZARIA_EMPLOYEES.find(d => d.id === emp.id);
+                        emp.days = def ? def.days.slice() : Array(31).fill(emp.baseShift || 'M');
+                    }
+                    for (let i = 0; i < 16; i++) emp.days[15 + i] = approved[i];
+                });
+                merged.appliedPizzariaScaleDec16_31V1 = true;
             }
 
             const totalDays = getMonthDaysCount(merged.monthKey || '2026-12');
